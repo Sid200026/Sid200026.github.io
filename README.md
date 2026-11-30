@@ -28,6 +28,12 @@ Role summaries support inline links via ordered `{link}` placeholders:
 
 Setting `current: true` marks the role with a green tick in the timeline.
 
+## Short links
+
+`sid200026.com/github`, `/linkedin`, `/x`, `/fai` and `/hydra` forward to the
+matching profile or project. Add one by adding an entry to `redirects` in
+[`astro.config.mjs`](astro.config.mjs); it is built as a static redirect page.
+
 ## Commands
 
 | Command         | Action                                 |

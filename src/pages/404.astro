@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { profile } from "@/data/profile";
+---
+
+<BaseLayout
+  title={`Page not found — ${profile.name}`}
+  description="This page doesn't exist."
+  image={profile.avatar}
+  noindex
+>
+  <section class="pt-10 sm:pt-16">
+    <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-dim">Error 404</p>
+    <h1 class="mt-4 text-lg font-semibold leading-snug tracking-tight sm:text-[23px]">
+      Page not found
+    </h1>
+    <p class="mt-4 max-w-[60ch] text-sm leading-loose text-ink-soft sm:text-[15px]">
+      Nothing lives at this address. The link may be old, or there may be a typo in it.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-flex items-center gap-2 rounded-md border border-hairline px-3 py-1.5 text-[13.5px] text-ink-muted transition-colors duration-200 hover:border-edge hover:bg-surface hover:text-ink"
+    >
+      <span aria-hidden="true">←</span>
+      Back to {profile.name}
+    </a>
+  </section>
+</BaseLayout>
