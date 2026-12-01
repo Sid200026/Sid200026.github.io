@@ -8,10 +8,10 @@ function RoleEntry({ title, period, summary, summaryLinks, current }: Role) {
     <li className="relative">
       <span className={`absolute -left-[22px] top-[11px] h-px w-2 sm:-left-[26px] sm:w-2.5 ${tickColor}`} />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h4 className={`text-sm sm:text-[14.5px] ${current ? "text-ink" : "text-[#c8c8c8]"}`}>
+        <h4 className={`text-sm sm:text-[14.5px] ${current ? "text-ink" : "text-ink-emph"}`}>
           {title}
         </h4>
-        <span className="text-xs tabular-nums text-[#464646] sm:text-[12.5px]">{period}</span>
+        <span className="text-xs tabular-nums text-ink-faint sm:text-[12.5px]">{period}</span>
       </div>
       {summary && <RoleSummary summary={summary} links={summaryLinks} />}
     </li>

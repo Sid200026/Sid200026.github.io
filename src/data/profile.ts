@@ -69,6 +69,26 @@ export const profile: Profile = {
     },
   ],
 
+  // Newest first.
+  posts: [
+    {
+      title: "Project HydraFusion: Frontier quality via multi-model orchestration",
+      source: "GitHub Blog",
+      description:
+        "Orchestrating several models on selective coding workflows to match a frontier baseline at lower estimated cost. Released as a research preview in GitHub Copilot.",
+      date: "September 2026",
+      href: "https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/",
+    },
+    {
+      title: "Getting more from each token: How Copilot improves context handling and model routing",
+      source: "GitHub Blog",
+      description:
+        "How Copilot trims wasted context and routes each request to a suitable model, so the credits in a session go further.",
+      date: "June 2026",
+      href: "https://github.blog/ai-and-ml/github-copilot/getting-more-from-each-token-how-copilot-improves-context-handling-and-model-routing/",
+    },
+  ],
+
   projects: [
     {
       title: "F-AI",

@@ -34,6 +34,15 @@ export interface Publication {
   href: string;
 }
 
+export interface Post {
+  title: string;
+  /** Where it was published, e.g. "GitHub Blog". */
+  source: string;
+  description: string;
+  date: string;
+  href: string;
+}
+
 export interface Project {
   title: string;
   description: string;
@@ -58,6 +67,7 @@ export interface Profile {
   socials: SocialLink[];
   companies: Company[];
   publications: Publication[];
+  posts: Post[];
   projects: Project[];
   education: Education[];
 }

@@ -24,7 +24,7 @@ export function RoleSummary({ summary, links = [] }: RoleSummaryProps) {
               href={links[index].href}
               target="_blank"
               rel="noreferrer"
-              className="border-b border-edge text-[#c0c0c0] transition-colors duration-200 hover:border-ink-muted hover:text-white"
+              className="border-b border-edge text-ink-link transition-colors duration-200 hover:border-ink-muted hover:text-ink-bright"
             >
               {links[index].text}
             </a>
