@@ -33,7 +33,7 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="color-scheme" content="dark light" />
     <!-- Apply a saved theme before first paint so there is no flash. -->
@@ -57,7 +57,7 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body>
+  <body class="relative isolate">
     <main class="relative mx-auto max-w-[840px] px-5 pb-24 pt-16 sm:px-10 sm:pb-32 sm:pt-26">
       <!-- Hidden until the script below runs, so visitors without JS never see a dead button. -->
       <button
