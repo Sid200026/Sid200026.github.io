@@ -5,6 +5,7 @@ import { Section } from "@/components/Section";
 import { Experience } from "@/components/Experience";
 import { Publications } from "@/components/Publications";
 import { Projects } from "@/components/Projects";
+import LabNotes from "@/components/LabNotes.astro";
 import { EducationList } from "@/components/EducationList";
 import { profile } from "@/data/profile";
 import { profilePageJsonLd } from "@/lib/seo";
@@ -25,6 +26,10 @@ import { profilePageJsonLd } from "@/lib/seo";
 
   <Section label="Publication" link={{ text: "papers & posts", href: "/research" }}>
     <Publications publications={profile.publications} />
+  </Section>
+
+  <Section label="Lab notes" link={{ text: "blog.sid200026.com", href: "https://blog.sid200026.com" }}>
+    <LabNotes />
   </Section>
 
   <Section label="Projects">

@@ -40,6 +40,8 @@ export interface Post {
   source: string;
   description: string;
   date: string;
+  /** "2026-09-04", or "2026-06" when only the month is known. Sorts the Lab notes fallback. */
+  isoDate: string;
   href: string;
 }
 
