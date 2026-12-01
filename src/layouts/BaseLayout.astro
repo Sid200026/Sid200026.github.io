@@ -1,17 +1,26 @@
 ---
 import "@/styles/global.css";
+import { profile } from "@/data/profile";
+import { xHandle } from "@/lib/seo";
 
 interface Props {
   title: string;
   description: string;
   image: string;
+  /** Open Graph type: "profile" for the homepage, "website" elsewhere. */
+  ogType?: "website" | "profile";
+  /** schema.org structured data, emitted as JSON-LD. */
+  jsonLd?: Record<string, unknown>;
   /** Keep the page out of search results (e.g. the 404 page). */
   noindex?: boolean;
 }
 
-const { title, description, image, noindex = false } = Astro.props;
+const { title, description, image, ogType = "website", jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
+const twitterHandle = xHandle(profile);
+// Escape "<" so the JSON can never close the <script> tag early.
+const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -35,12 +44,16 @@ const socialImage = new URL(image, Astro.site);
       } catch {}
     </script>
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary" />
+    {twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
+    {twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
+    {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
