@@ -2,8 +2,17 @@
 
 Personal site — [sid200026.com](https://sid200026.com)
 
-Astro + React + Tailwind, statically rendered. No JavaScript is shipped to the
-browser; React is used purely as a build-time templating layer.
+Astro + React + Tailwind, statically rendered. React is used purely as a
+build-time templating layer; the only JavaScript in the browser is a few inline
+lines for the light/dark theme toggle.
+
+## Theme
+
+Colors are tokens in [`src/styles/global.css`](src/styles/global.css), each
+written as `light-dark(<light>, <dark>)`. The site follows the visitor's system
+setting (dark when there is none), and the toggle saves an override in
+`localStorage`. Use the tokens (`text-ink-muted`, `border-hairline`, …) rather
+than raw hex values so both themes stay in sync.
 
 ## Editing content
 

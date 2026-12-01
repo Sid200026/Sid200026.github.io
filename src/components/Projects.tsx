@@ -6,7 +6,7 @@ function ProjectCard({ title, description, href, linkLabel, image }: Project) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="block overflow-hidden rounded-lg border border-hairline bg-gradient-to-b from-[#0f0f0f] to-[#0b0b0b] transition-colors duration-200 hover:border-edge"
+      className="block overflow-hidden rounded-lg border border-hairline bg-gradient-to-b from-card-top to-card-bottom transition-colors duration-200 hover:border-edge"
     >
       <img
         src={image.src}

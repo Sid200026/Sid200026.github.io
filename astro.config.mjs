@@ -14,6 +14,7 @@ export default defineConfig({
     "/x": "https://x.com/Sid200026",
     "/fai": "https://faibench.com",
     "/hydra": "https://aclanthology.org/2026.emnlp-industry.82/",
+    "/writing": "/research",
   },
   vite: {
     plugins: [tailwindcss()],

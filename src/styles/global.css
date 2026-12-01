@@ -6,18 +6,46 @@
 @theme {
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-canvas: #0a0a0a;
-  --color-surface: #101010;
-  --color-hairline: #1e1e1e;
-  --color-edge: #2c2c2c;
-  --color-ink: #ededed;
-  --color-ink-soft: #b4b4b4;
-  --color-ink-muted: #7a7a7a;
-  --color-ink-dim: #4d4d4d;
-  --color-live: #3fb950;
+  /* light-dark(<light>, <dark>): resolved from the root's color-scheme below. */
+  --color-canvas: light-dark(#ffffff, #0a0a0a);
+  --color-surface: light-dark(#f5f5f5, #101010);
+  --color-hairline: light-dark(#e8e8e8, #1e1e1e);
+  --color-edge: light-dark(#d0d0d0, #2c2c2c);
+  --color-ink: light-dark(#171717, #ededed);
+  --color-ink-bright: light-dark(#000000, #ffffff);
+  --color-ink-emph: light-dark(#262626, #c8c8c8);
+  --color-ink-link: light-dark(#2e2e2e, #c0c0c0);
+  --color-ink-soft: light-dark(#3f3f3f, #b4b4b4);
+  --color-ink-muted: light-dark(#666666, #7a7a7a);
+  --color-ink-dim: light-dark(#8c8c8c, #4d4d4d);
+  --color-ink-faint: light-dark(#9a9a9a, #464646);
+  --color-card-top: light-dark(#ffffff, #0f0f0f);
+  --color-card-bottom: light-dark(#fafafa, #0b0b0b);
+  --color-live: light-dark(#1a7f37, #3fb950);
+  --color-glow: light-dark(rgb(0 0 0 / 0.02), rgb(255 255 255 / 0.045));
 }
 
 @layer base {
+  /* Theme: dark by default, light when the system asks for it, and the
+     toggle's saved choice (data-theme on <html>) overrides both. */
+  :root {
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+    }
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
@@ -44,7 +72,7 @@
     pointer-events: none;
     background: radial-gradient(
       700px 460px at 15% -5%,
-      rgb(255 255 255 / 0.045),
+      var(--color-glow),
       transparent 70%
     );
   }

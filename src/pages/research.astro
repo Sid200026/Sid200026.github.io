@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Section } from "@/components/Section";
+import { Publications } from "@/components/Publications";
+import { Posts } from "@/components/Posts";
+import { profile } from "@/data/profile";
+
+// Search-result snippet only; the page itself has no intro line.
+const description = `Publications and GitHub Blog posts by ${profile.name}.`;
+---
+
+<BaseLayout title={`Research — ${profile.name}`} description={description} image={profile.avatar}>
+  <a
+    href="/"
+    class="inline-flex items-center gap-2 text-[13px] text-ink-muted transition-colors duration-200 hover:text-ink"
+  >
+    <span aria-hidden="true">←</span>
+    {profile.name}
+  </a>
+
+  <h1 class="mt-10 text-lg font-semibold leading-snug tracking-tight sm:text-[23px]">Research</h1>
+
+  <Section label="Publications">
+    <Publications publications={profile.publications} />
+  </Section>
+
+  <Section label="On the GitHub Blog">
+    <Posts posts={profile.posts} />
+  </Section>
+</BaseLayout>

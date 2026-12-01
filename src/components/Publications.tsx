@@ -7,7 +7,7 @@ function AuthorList({ authors, selfAuthor }: Pick<Publication, "authors" | "self
       {authors.map((author, index) => (
         <Fragment key={author}>
           {index > 0 && ", "}
-          <span className={author === selfAuthor ? "font-medium text-[#c8c8c8]" : undefined}>
+          <span className={author === selfAuthor ? "font-medium text-ink-emph" : undefined}>
             {author}
           </span>
         </Fragment>
@@ -24,7 +24,7 @@ function PublicationCard(publication: Publication) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="block rounded-lg border border-hairline bg-gradient-to-b from-[#0f0f0f] to-[#0b0b0b] px-5 py-4 transition-colors duration-200 hover:border-edge sm:px-6 sm:py-5"
+      className="block rounded-lg border border-hairline bg-gradient-to-b from-card-top to-card-bottom px-5 py-4 transition-colors duration-200 hover:border-edge sm:px-6 sm:py-5"
     >
       <span className="mb-3 inline-block rounded border border-live/30 bg-live/10 px-2.5 py-1 text-xs font-semibold text-live">
         {identifier}
