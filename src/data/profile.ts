@@ -77,6 +77,7 @@ export const profile: Profile = {
       description:
         "Orchestrating several models on selective coding workflows to match a frontier baseline at lower estimated cost. Released as a research preview in GitHub Copilot.",
       date: "September 2026",
+      isoDate: "2026-09-04",
       href: "https://github.blog/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/",
     },
     {
@@ -85,6 +86,7 @@ export const profile: Profile = {
       description:
         "How Copilot trims wasted context and routes each request to a suitable model, so the credits in a session go further.",
       date: "June 2026",
+      isoDate: "2026-06",
       href: "https://github.blog/ai-and-ml/github-copilot/getting-more-from-each-token-how-copilot-improves-context-handling-and-model-routing/",
     },
   ],
