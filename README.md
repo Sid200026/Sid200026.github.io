@@ -3,8 +3,8 @@
 Personal site — [sid200026.com](https://sid200026.com)
 
 Astro + React + Tailwind, statically rendered. React is used purely as a
-build-time templating layer; the only JavaScript in the browser is a few inline
-lines for the light/dark theme toggle.
+build-time templating layer. The only JavaScript in the browser is a few inline
+lines for the light/dark theme toggle and the 404 page's route suggestions.
 
 ## Theme
 
@@ -37,11 +37,21 @@ Role summaries support inline links via ordered `{link}` placeholders:
 
 Setting `current: true` marks the role with a green tick in the timeline.
 
-## Short links
+## Pages, short links and subdomains
 
-`sid200026.com/github`, `/linkedin`, `/x`, `/fai`, `/hydra` and `/blog` forward to the
-matching profile, project or [blog](https://blog.sid200026.com). Add one by adding an entry to `redirects` in
-[`astro.config.mjs`](astro.config.mjs); it is built as a static redirect page.
+[`src/data/routes.ts`](src/data/routes.ts) lists every place a visitor can be
+sent. The 404 page ranks all of them against a mistyped path and offers the
+closest one (`/reserch` → `/research`):
+
+- **Page:** add the file under `src/pages`; the 404 page finds it on its own.
+  Optionally add a `pageHints` entry for a note and extra words to match
+  (`"papers"` for `/research`).
+- **Short link:** add an entry to `shortLinks`. `sid200026.com/github`, `/linkedin`,
+  `/x`, `/fai`, `/hydra`, `/writing` and `/blog` are built from it as static
+  redirect pages.
+- **Subdomain:** add the first label to `subdomains` (`"blog"` for
+  [blog.sid200026.com](https://blog.sid200026.com)). Only single-label
+  subdomains are allowed, and the 404 page links to their home page.
 
 ## Commands
 
