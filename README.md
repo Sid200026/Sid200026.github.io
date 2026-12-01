@@ -39,8 +39,8 @@ Setting `current: true` marks the role with a green tick in the timeline.
 
 ## Short links
 
-`sid200026.com/github`, `/linkedin`, `/x`, `/fai` and `/hydra` forward to the
-matching profile or project. Add one by adding an entry to `redirects` in
+`sid200026.com/github`, `/linkedin`, `/x`, `/fai`, `/hydra` and `/blog` forward to the
+matching profile, project or [blog](https://blog.sid200026.com). Add one by adding an entry to `redirects` in
 [`astro.config.mjs`](astro.config.mjs); it is built as a static redirect page.
 
 ## Commands

@@ -24,7 +24,7 @@ const description = `Publications and GitHub Blog posts by ${profile.name}.`;
     <Publications publications={profile.publications} />
   </Section>
 
-  <Section label="On the GitHub Blog">
+  <Section label="On the GitHub Blog" link={{ text: "Blog", href: "https://blog.sid200026.com" }}>
     <Posts posts={profile.posts} />
   </Section>
 </BaseLayout>
