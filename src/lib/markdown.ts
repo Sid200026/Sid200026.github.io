@@ -125,21 +125,6 @@ export function proseMarkdown(page: ProsePage, site: URL): string {
   ]);
 }
 
-/** Served with HTTP 404 to clients that ask for Markdown (see edge/worker.ts). */
-export function notFoundMarkdown(site: URL): string {
-  return document([
-    "# Page not found",
-    `Nothing lives at this address on ${site.hostname}. The link may be old, or there may be a typo in it.`,
-    [
-      "Where to go instead:",
-      "",
-      `- [Home](${markdownUrl("/", site)})`,
-      `- [llms.txt](${new URL("/llms.txt", site).href}): every page on this site and when to use it`,
-      `- [Sitemap](${new URL("/sitemap-index.xml", site).href})`,
-    ].join("\n"),
-  ]);
-}
-
 /** /llms.txt, in the order https://llmstxt.org requires: H1, summary, details, H2 file lists. */
 export function llmsTxt(profile: Profile, site: URL): string {
   const pages = prosePages(profile);
@@ -210,7 +195,6 @@ export function markdownFiles(profile: Profile, site: URL): Record<string, strin
     index: home,
     "index.html": home,
     research: researchMarkdown(profile, site),
-    "404": notFoundMarkdown(site),
   };
   for (const page of prosePages(profile)) files[page.path.slice(1)] = proseMarkdown(page, site);
   return files;

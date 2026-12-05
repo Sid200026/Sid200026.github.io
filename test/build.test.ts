@@ -18,7 +18,7 @@ const visibleText = (html: string) =>
     .trim();
 
 describe("build output", { skip: !built && "no dist/; run npm run build" }, () => {
-  for (const name of ["index", "index.html", "research", "about", "contact", "privacy", "404"]) {
+  for (const name of ["index", "index.html", "research", "about", "contact", "privacy"]) {
     it(`writes /${name}.md`, () => {
       const body = read(`${name}.md`);
       assert.match(body, /^# \S/);
@@ -65,7 +65,10 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
     }
   });
 
-  it("keeps the 404 page", () => {
-    assert.match(read("404.html"), /Page not found/);
+  it("the 404 page points agents to llms.txt and the sitemap without JavaScript", () => {
+    const html = read("404.html");
+    assert.match(visibleText(html), /Page not found/);
+    assert.ok(html.includes('href="/llms.txt"'));
+    assert.ok(html.includes('href="/sitemap-index.xml"'));
   });
 });

@@ -10,7 +10,6 @@ import {
   llmsTxt,
   markdownFiles,
   markdownUrl,
-  notFoundMarkdown,
   proseMarkdown,
 } from "../src/lib/markdown.ts";
 import { profilePageJsonLd, prosePageJsonLd } from "../src/lib/seo.ts";
@@ -82,9 +81,8 @@ describe("trust pages", () => {
 describe("Markdown versions", () => {
   const files = markdownFiles(profile, site);
 
-  it("covers every page, the llms.txt index.html.md form, and the 404", () => {
+  it("covers every page and the llms.txt index.html.md form", () => {
     assert.deepEqual(Object.keys(files).sort(), [
-      "404",
       "about",
       "contact",
       "index",
@@ -117,13 +115,6 @@ describe("Markdown versions", () => {
     const about = proseMarkdown(prosePages(profile)[0], site);
     assert.match(about, /^## Who I am$/m);
     assert.match(about, /\[GitHub\]\(https:\/\/github\.com\/Sid200026\/sid200026\.github\.io\)/);
-  });
-
-  it("the 404 explains the error and points to llms.txt and the sitemap", () => {
-    const body = notFoundMarkdown(site);
-    assert.ok(body.length >= 20);
-    assert.ok(body.includes("https://sid200026.com/llms.txt"));
-    assert.ok(body.includes("https://sid200026.com/sitemap-index.xml"));
   });
 
   it("escapes Markdown syntax in text", () => {
