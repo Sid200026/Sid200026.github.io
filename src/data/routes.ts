@@ -27,7 +27,7 @@ export interface Subdomain extends RouteHint {
 }
 
 export const pageHints: Record<string, RouteHint> = {
-  "/": { note: "home", aliases: ["home", "index", "about", "cv", "resume", "me"] },
+  "/": { note: "home", aliases: ["home", "index", "cv", "resume", "me"] },
   "/research": { note: "papers & posts", aliases: ["papers", "paper", "publications", "pubs"] },
 };
 

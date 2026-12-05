@@ -1,0 +1,51 @@
+---
+// One trust page (/about, /contact, /privacy), from src/data/pages.ts.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Section } from "@/components/Section";
+import { profile } from "@/data/profile";
+import type { InfoPage } from "@/data/pages";
+import { inlineParts } from "@/lib/inline";
+
+interface Props {
+  page: InfoPage;
+}
+
+const { page } = Astro.props;
+const external = (href: string) => /^https?:/.test(href);
+---
+
+<BaseLayout title={`${page.title} — ${profile.name}`} description={page.description} image={profile.avatar}>
+  <a
+    href="/"
+    class="inline-flex items-center gap-2 text-[13px] text-ink-muted transition-colors duration-200 hover:text-ink"
+  >
+    <span aria-hidden="true">←</span>
+    {profile.name}
+  </a>
+
+  <h1 class="mt-10 text-lg font-semibold leading-snug tracking-tight sm:text-[23px]">{page.title}</h1>
+
+  {
+    page.sections.map((section) => (
+      <Section label={section.heading}>
+        {section.paragraphs.map((paragraph) => (
+          <p class="mb-4 max-w-[62ch] text-sm leading-relaxed text-ink-muted last:mb-0 sm:text-[15px]">
+            {inlineParts(paragraph).map((part) =>
+              part.href ? (
+                <a
+                  href={part.href}
+                  {...(external(part.href) ? { target: "_blank", rel: "noreferrer" } : {})}
+                  class="border-b border-edge text-ink-link transition-colors duration-200 hover:border-ink-muted hover:text-ink-bright"
+                >
+                  {part.text}
+                </a>
+              ) : (
+                part.text
+              ),
+            )}
+          </p>
+        ))}
+      </Section>
+    ))
+  }
+</BaseLayout>

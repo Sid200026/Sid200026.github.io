@@ -59,6 +59,16 @@ export interface Education {
   period: string;
 }
 
+/** Where to say you are, for the Organization address in the homepage's JSON-LD. */
+export interface Location {
+  /** City, e.g. "Bengaluru". */
+  locality: string;
+  /** State or region, e.g. "Karnataka". */
+  region?: string;
+  /** ISO 3166-1 alpha-2 country code, e.g. "IN". */
+  country: string;
+}
+
 export interface Profile {
   name: string;
   title: string;
@@ -66,6 +76,8 @@ export interface Profile {
   team: string;
   bio: string;
   avatar: string;
+  /** Optional. Published in the homepage's JSON-LD as a PostalAddress when set. */
+  location?: Location;
   socials: SocialLink[];
   companies: Company[];
   publications: Publication[];

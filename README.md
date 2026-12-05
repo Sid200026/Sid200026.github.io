@@ -53,6 +53,15 @@ closest one (`/reserch` → `/research`):
   [blog.sid200026.com](https://blog.sid200026.com)). Only single-label
   subdomains are allowed, and the 404 page links to their home page.
 
+## Pages for agents
+
+- `/llms.txt` is built from `src/lib/markdown.ts` and says when an agent should use this site.
+- Every page has a Markdown copy at `<path>.md` (`/index.md`, `/research.md`, …), also built in
+  `src/lib/markdown.ts` from the same data, and linked from each page's `<head>`.
+- `/about`, `/contact` and `/privacy` take their copy from [`src/data/pages.ts`](src/data/pages.ts).
+- The homepage's JSON-LD (`src/lib/seo.ts`) starts with an `Organization` that has a `contactPoint`.
+  Set `location` in `profile.ts` to add a `PostalAddress`.
+
 ## Commands
 
 | Command         | Action                                 |
@@ -60,6 +69,7 @@ closest one (`/reserch` → `/research`):
 | `npm run dev`   | Dev server at `localhost:4321`         |
 | `npm run build` | Static build to `dist/`                |
 | `npm run check` | TypeScript and Astro diagnostics       |
+| `npm test`      | Unit tests, then checks on `dist/`     |
 
 ## Deployment
 

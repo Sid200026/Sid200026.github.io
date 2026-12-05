@@ -1,0 +1,7 @@
+---
+import InfoPage from "@/components/InfoPage.astro";
+import { profile } from "@/data/profile";
+import { infoPage } from "@/data/pages";
+---
+
+<InfoPage page={infoPage(profile, "about")} />

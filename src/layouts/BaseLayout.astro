@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import { profile } from "@/data/profile";
 import { xHandle } from "@/lib/seo";
+import { markdownPath } from "@/lib/markdown-paths";
 
 interface Props {
   title: string;
@@ -20,6 +21,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 const twitterHandle = xHandle(profile);
 // Escape "<" so the JSON can never close the <script> tag early.
+// The same page as Markdown, for agents.
+const markdownHref = markdownPath(noindex ? "/404" : Astro.url.pathname);
 const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 ---
 
@@ -55,6 +58,7 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     {twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
     {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
 
+    <link rel="alternate" type="text/markdown" href={markdownHref} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body class="relative isolate">
@@ -74,6 +78,12 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
         </svg>
       </button>
       <slot />
+      <footer class="mt-24 flex flex-wrap gap-x-5 gap-y-2 border-t border-hairline pt-5 text-[12px] text-ink-muted">
+        <a href="/about" class="transition-colors duration-200 hover:text-ink">About</a>
+        <a href="/contact" class="transition-colors duration-200 hover:text-ink">Contact</a>
+        <a href="/privacy" class="transition-colors duration-200 hover:text-ink">Privacy</a>
+        <a href="/llms.txt" class="transition-colors duration-200 hover:text-ink">llms.txt</a>
+      </footer>
     </main>
     <script is:inline>
       (() => {
