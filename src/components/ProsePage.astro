@@ -1,0 +1,66 @@
+---
+// /about, /contact and /privacy: the research page's layout (back link, H1,
+// labelled sections) with paragraphs in the homepage bio's style. The copy is
+// in src/data/pages.ts, which also feeds the Markdown versions.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Section } from "@/components/Section";
+import { profile } from "@/data/profile";
+import { prosePages } from "@/data/pages";
+import { splitLinks } from "@/lib/links";
+import { prosePageJsonLd } from "@/lib/seo";
+import type { ProsePage } from "@/data/types";
+
+interface Props {
+  path: ProsePage["path"];
+}
+
+const page = prosePages(profile).find((entry) => entry.path === Astro.props.path);
+if (!page) throw new Error(`src/data/pages.ts has no page at ${Astro.props.path}`);
+const external = (href: string) => /^(https?:|mailto:)/.test(href);
+---
+
+<BaseLayout
+  title={`${page.title} — ${profile.name}`}
+  description={page.description}
+  image={profile.avatar}
+  markdown={`${page.path}.md`}
+  jsonLd={prosePageJsonLd(page, profile, Astro.site!)}
+>
+  <a
+    href="/"
+    class="inline-flex items-center gap-2 text-[13px] text-ink-muted transition-colors duration-200 hover:text-ink"
+  >
+    <span aria-hidden="true">←</span>
+    {profile.name}
+  </a>
+
+  <h1 class="mt-10 text-lg font-semibold leading-snug tracking-tight sm:text-[23px]">{page.title}</h1>
+
+  {
+    page.sections.map((section) => (
+      <Section label={section.heading}>
+        <div>
+        {section.paragraphs.map((paragraph) => (
+          <p class="mt-4 max-w-[66ch] text-sm leading-loose text-ink-soft first:mt-0 sm:text-[15px]">
+            {splitLinks(paragraph.text, paragraph.links).map((segment) =>
+              typeof segment === "string" ? (
+                segment
+              ) : (
+                <a
+                  href={segment.href}
+                  {...(external(segment.href) && !segment.href.startsWith("mailto:")
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
+                  class="border-b border-edge text-ink-link transition-colors duration-200 hover:border-ink-muted hover:text-ink-bright"
+                >
+                  {segment.text}
+                </a>
+              ),
+            )}
+          </p>
+        ))}
+        </div>
+      </Section>
+    ))
+  }
+</BaseLayout>
