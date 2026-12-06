@@ -25,6 +25,22 @@
   --color-card-bottom: light-dark(#fafafa, #0b0c10);
   --color-live: light-dark(#1a7f37, #3fb950);
   --color-glow: light-dark(transparent, rgb(120 140 255 / 0.2));
+
+  /* Lifts the dark project screenshots off the white page; dark mode needs none. */
+  --shadow-thumb: 0 1px 2px light-dark(rgb(0 0 0 / 0.08), transparent),
+    0 6px 14px -6px light-dark(rgb(0 0 0 / 0.28), transparent);
+}
+
+/* light:…, for the light theme, whether the system or the toggle picked it. */
+@custom-variant light {
+  :root[data-theme="light"] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) & {
+      @slot;
+    }
+  }
 }
 
 @layer base {
