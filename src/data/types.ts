@@ -47,6 +47,9 @@ export interface Post {
 
 export interface Project {
   title: string;
+  /** One or two lines for the homepage list. At most 120 characters. */
+  tagline: string;
+  /** The full description, shown on /about and in the Markdown versions. */
   description: string;
   href: string;
   linkLabel: string;

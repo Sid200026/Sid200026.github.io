@@ -94,6 +94,7 @@ export const profile: Profile = {
   projects: [
     {
       title: "F-AI",
+      tagline: "F1, for AI. A racing benchmark where AI models read live telemetry and chase the fastest clean lap.",
       description:
         "F1, for AI. A racing benchmark where AI models read live telemetry and control steering, throttle, braking and hybrid boost to set the fastest clean lap, in a simulator based on the 2026 F1 rules.",
       href: "https://faibench.com",
@@ -101,6 +102,21 @@ export const profile: Profile = {
       image: {
         src: "/faibench.png",
         alt: "F-AI replay: a race car chasing a ghost car",
+        width: 860,
+        height: 418,
+      },
+    },
+    {
+      title: "Feedforward",
+      tagline:
+        "Doomscrolling, but for AI research. Papers, AI news and markets, one card at a time, personalized on your device.",
+      description:
+        "Doomscrolling, but for AI research. New papers, AI news and markets, one full-screen card at a time, refreshed every hour from 31 sources. It uses no LLM tokens, and personalization stays on your device.",
+      href: "https://doomscroll.sid200026.com",
+      linkLabel: "doomscroll.sid200026.com",
+      image: {
+        src: "/feedforward.png",
+        alt: "Three Feedforward screens: a paper card, a trending Hacker News thread and a paper's details",
         width: 860,
         height: 418,
       },

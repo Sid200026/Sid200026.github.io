@@ -29,6 +29,14 @@ const visibleText = (page: ReturnType<typeof prosePages>[number]) =>
     ])
     .join(" ");
 
+describe("projects", () => {
+  it("have taglines short enough for two lines in the homepage list", () => {
+    for (const project of profile.projects) {
+      assert.ok(project.tagline.length <= 120, `${project.title}: ${project.tagline.length} characters`);
+    }
+  });
+});
+
 describe("splitLinks", () => {
   it("fills placeholders in order", () => {
     assert.deepEqual(splitLinks("a {link} b {link}.", [{ text: "x", href: "/x" }, { text: "y", href: "/y" }]), [
@@ -105,7 +113,14 @@ describe("Markdown versions", () => {
 
   it("the homepage has the profile's content", () => {
     const home = homeMarkdown(profile, site);
-    for (const text of [profile.name, "## Experience", "HyDRA", "faibench.com", "Vellore Institute of Technology"]) {
+    for (const text of [
+      profile.name,
+      "## Experience",
+      "HyDRA",
+      "faibench.com",
+      "doomscroll.sid200026.com",
+      "Vellore Institute of Technology",
+    ]) {
       assert.ok(home.includes(text), text);
     }
     assert.ok(home.length > 500);

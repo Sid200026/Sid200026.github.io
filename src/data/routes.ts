@@ -56,4 +56,5 @@ export const shortLinks: ShortLink[] = [
 
 export const subdomains: Subdomain[] = [
   { name: "blog", note: "the blog", aliases: ["posts", "articles", "notes"] },
+  { name: "doomscroll", note: "Feedforward", aliases: ["feedforward", "feed", "scroll"] },
 ];
