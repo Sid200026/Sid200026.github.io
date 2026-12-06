@@ -29,9 +29,13 @@ const destinationsJson = JSON.stringify(siteDestinations(Astro.site!)).replace(/
   <h1 class="mt-7 text-lg font-semibold leading-snug tracking-tight sm:text-[23px]">
     Page not found
   </h1>
-  <!-- Without JavaScript the page stops here: this copy and the home link below. -->
+  <!-- Without JavaScript the page stops here: this copy and the home link below.
+       The script replaces this copy, so the llms.txt and sitemap pointers are
+       only for crawlers and agents that don't run it. -->
   <p id="nf-lede" class="mt-3.5 max-w-[60ch] text-sm leading-loose text-ink-soft sm:text-[15px]">
-    Nothing lives at this address. The link may be old, or there may be a typo in it.
+    Nothing lives at this address. The link may be old, or there may be a typo in it. Every page
+    on this site is listed in <a href="/llms.txt" class="border-b border-edge text-ink-link">llms.txt</a>
+    and the <a href="/sitemap-index.xml" class="border-b border-edge text-ink-link">sitemap</a>.
   </p>
 
   <div id="nf-card" class="nf-card nf-rv" hidden>

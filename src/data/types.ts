@@ -59,8 +59,43 @@ export interface Education {
   period: string;
 }
 
+/** A public, coarse location: a city, never a street address. */
+export interface Location {
+  /** City, e.g. "Bengaluru". */
+  locality: string;
+  /** State or region, e.g. "Karnataka". */
+  region?: string;
+  /** ISO 3166-1 alpha-2 code, e.g. "IN". */
+  country: string;
+}
+
+/** A paragraph with ordered `{link}` placeholders, filled from `links`. */
+export interface Paragraph {
+  text: string;
+  links?: InlineLink[];
+}
+
+export interface ProseSection {
+  heading: string;
+  paragraphs: Paragraph[];
+}
+
+/** /about, /contact and /privacy: prose pages rendered as HTML and Markdown. */
+export interface ProsePage {
+  path: "/about" | "/contact" | "/privacy";
+  title: string;
+  /** Meta description and Markdown summary. */
+  description: string;
+  sections: ProseSection[];
+}
+
 export interface Profile {
   name: string;
+  /**
+   * Shown in structured data as the Person's address. Leave unset to publish
+   * no location at all.
+   */
+  location?: Location;
   title: string;
   company: string;
   team: string;

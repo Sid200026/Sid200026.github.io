@@ -16,6 +16,7 @@ import { profilePageJsonLd } from "@/lib/seo";
   description={profile.bio}
   image={profile.avatar}
   ogType="profile"
+  markdown="/index.md"
   jsonLd={profilePageJsonLd(profile, Astro.site!)}
 >
   <Header profile={profile} />
