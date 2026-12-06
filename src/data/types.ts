@@ -53,8 +53,12 @@ export interface Project {
   description: string;
   href: string;
   linkLabel: string;
-  /** The project's square app icon, shown in the homepage list. At least 112×112. */
-  icon: string;
+  /**
+   * 3:2 screenshot crops for the homepage list: 360×240, shown at up to 180×120.
+   * `light` is the app in its own light theme, shown on the light theme here;
+   * without one, `dark` shows on both.
+   */
+  thumbnail: { dark: string; light?: string };
   /** A large screenshot. Not shown while the homepage list is the only place projects appear. */
   image: { src: string; alt: string; width: number; height: number };
 }
