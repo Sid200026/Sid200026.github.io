@@ -18,7 +18,7 @@ const visibleText = (html: string) =>
     .trim();
 
 describe("build output", { skip: !built && "no dist/; run npm run build" }, () => {
-  for (const name of ["index", "index.html", "research", "about", "contact", "privacy"]) {
+  for (const name of ["index", "index.html", "research", "projects", "about", "contact", "privacy"]) {
     it(`writes /${name}.md`, () => {
       const body = read(`${name}.md`);
       assert.match(body, /^# \S/);
@@ -45,7 +45,7 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
     const html = read("index.html");
     assert.ok(html.includes('<link rel="alternate" type="text/markdown" href="https://sid200026.com/index.md">'));
     assert.ok(html.includes('<link rel="describedby" href="https://sid200026.com/llms.txt">'));
-    for (const href of ["/about/", "/contact/", "/privacy/", "/research/", "/llms.txt"]) {
+    for (const href of ["/about/", "/contact/", "/privacy/", "/research/", "/projects/", "/llms.txt"]) {
       assert.ok(html.includes(`href="${href}"`), href);
     }
   });
@@ -60,7 +60,7 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
 
   it("lists the new pages in the sitemap", () => {
     const sitemap = read("sitemap-0.xml");
-    for (const page of ["about", "contact", "privacy"]) {
+    for (const page of ["about", "contact", "privacy", "projects"]) {
       assert.ok(sitemap.includes(`https://sid200026.com/${page}/`), page);
     }
   });

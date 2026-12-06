@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Projects } from "@/components/Projects";
+import { profile } from "@/data/profile";
+
+// Search-result snippet only; the page itself has no intro line.
+const description = `Side projects by ${profile.name}: ${profile.projects.map((project) => project.title).join(", ")}.`;
+---
+
+<BaseLayout
+  title={`Projects — ${profile.name}`}
+  description={description}
+  image={profile.avatar}
+  markdown="/projects.md"
+>
+  <a
+    href="/"
+    class="inline-flex items-center gap-2 text-[13px] text-ink-muted transition-colors duration-200 hover:text-ink"
+  >
+    <span aria-hidden="true">←</span>
+    {profile.name}
+  </a>
+
+  <h1 class="mt-10 text-lg font-semibold leading-snug tracking-tight sm:text-[23px]">Projects</h1>
+
+  <div class="mt-10">
+    <Projects projects={profile.projects} />
+  </div>
+</BaseLayout>

@@ -26,7 +26,7 @@ export function email(profile: Profile): string {
 
 export function prosePages(profile: Profile): ProsePage[] {
   const [publication] = profile.publications;
-  const [project] = profile.projects;
+  const fai = profile.projects.find((entry) => entry.title === "F-AI")!;
   const [education] = profile.education;
   const currentRole = profile.companies.flatMap((company) => company.roles).find((role) => role.current);
   const address = email(profile);
@@ -78,12 +78,10 @@ export function prosePages(profile: Profile): ProsePage[] {
         },
         {
           heading: "Projects",
-          paragraphs: [
-            {
-              text: `{link} (${project.title}) is my side project. ${project.description}`,
-              links: [{ text: project.linkLabel, href: project.href }],
-            },
-          ],
+          paragraphs: profile.projects.map((project) => ({
+            text: `${project.title} ({link}): ${project.description}`,
+            links: [{ text: project.linkLabel, href: project.href }],
+          })),
         },
         {
           heading: "Education and this site",
@@ -133,7 +131,7 @@ export function prosePages(profile: Profile): ProsePage[] {
               text: "I can't help with GitHub Copilot accounts, billing or product support. Those go to {link}, which can see your account and act on it. For F-AI results and races, start at {link}.",
               links: [
                 { text: "GitHub Support", href: "https://support.github.com" },
-                { text: project.linkLabel, href: project.href },
+                { text: fai.linkLabel, href: fai.href },
               ],
             },
           ],

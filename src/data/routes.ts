@@ -29,6 +29,7 @@ export interface Subdomain extends RouteHint {
 export const pageHints: Record<string, RouteHint> = {
   "/": { note: "home", aliases: ["home", "index", "cv", "resume", "me"] },
   "/research": { note: "papers & posts", aliases: ["papers", "paper", "publications", "pubs"] },
+  "/projects": { note: "side projects", aliases: ["project", "portfolio", "apps", "side"] },
   "/about": { note: "about me", aliases: ["bio", "whoami"] },
   "/contact": { note: "email & socials", aliases: ["email", "mail", "reach", "hire"] },
   "/privacy": { note: "privacy policy", aliases: ["policy", "cookies", "gdpr", "data"] },
@@ -56,4 +57,5 @@ export const shortLinks: ShortLink[] = [
 
 export const subdomains: Subdomain[] = [
   { name: "blog", note: "the blog", aliases: ["posts", "articles", "notes"] },
+  { name: "doomscroll", note: "Feedforward", aliases: ["feedforward", "feed", "scroll"] },
 ];
