@@ -99,6 +99,7 @@ export const profile: Profile = {
         "F1, for AI. A racing benchmark where AI models read live telemetry and control steering, throttle, braking and hybrid boost to set the fastest clean lap, in a simulator based on the 2026 F1 rules.",
       href: "https://faibench.com",
       linkLabel: "faibench.com",
+      icon: "/icons/fai.png",
       image: {
         src: "/faibench.png",
         alt: "F-AI replay: a race car chasing a ghost car",
@@ -114,6 +115,7 @@ export const profile: Profile = {
         "Doomscrolling, but for AI research. New papers, AI news and markets, one full-screen card at a time, refreshed every hour from 31 sources. It uses no LLM tokens, and personalization stays on your device.",
       href: "https://doomscroll.sid200026.com",
       linkLabel: "doomscroll.sid200026.com",
+      icon: "/icons/feedforward.png",
       image: {
         src: "/feedforward.png",
         alt: "Three Feedforward screens: a paper card, a trending Hacker News thread and a paper's details",
