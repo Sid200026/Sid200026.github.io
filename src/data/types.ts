@@ -53,6 +53,9 @@ export interface Project {
   description: string;
   href: string;
   linkLabel: string;
+  /** The project's square app icon, shown in the homepage list. At least 112×112. */
+  icon: string;
+  /** A large screenshot. Not shown while the homepage list is the only place projects appear. */
   image: { src: string; alt: string; width: number; height: number };
 }
 
