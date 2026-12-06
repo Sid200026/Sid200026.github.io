@@ -43,7 +43,8 @@ export function Header({ profile }: HeaderProps) {
         <p className="mt-5 text-[12px] text-ink-dim" title="Run it in a terminal">
           <span aria-hidden="true" className="select-none">$ </span>
           <code className="select-all text-ink-muted">{dnsCard}</code>
-          <span className="select-none"> # try it</span>
+          {" "}
+          <span className="select-none whitespace-nowrap"># try it</span>
         </p>
       )}
     </header>
