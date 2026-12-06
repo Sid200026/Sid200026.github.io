@@ -96,7 +96,6 @@ describe("Markdown versions", () => {
       "index",
       "index.html",
       "privacy",
-      "projects",
       "research",
     ]);
     assert.equal(files.index, files["index.html"]);
@@ -169,7 +168,7 @@ describe("llms.txt", () => {
   });
 
   it("links the Markdown version of every page", () => {
-    for (const path of ["/", "/research", "/projects", "/about", "/contact", "/privacy"]) {
+    for (const path of ["/", "/research", "/about", "/contact", "/privacy"]) {
       assert.ok(text.includes(`(${markdownUrl(path, site)})`), path);
     }
   });

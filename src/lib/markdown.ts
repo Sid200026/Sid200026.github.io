@@ -56,7 +56,6 @@ function footer(site: URL): string {
   const pages = [
     ["Home", "/"],
     ["Research", "/research"],
-    ["Projects", "/projects"],
     ["About", "/about"],
     ["Contact", "/contact"],
     ["Privacy", "/privacy"],
@@ -118,15 +117,6 @@ function projectLines(profile: Profile, site: URL): string {
     .join("\n");
 }
 
-export function projectsMarkdown(profile: Profile, site: URL): string {
-  return document([
-    "# Projects",
-    `> ${escapeMarkdown(`Side projects by ${profile.name}.`)}`,
-    projectLines(profile, site),
-    footer(site),
-  ]);
-}
-
 export function proseMarkdown(page: ProsePage, site: URL): string {
   return document([
     `# ${escapeMarkdown(page.title)}`,
@@ -154,7 +144,7 @@ export function llmsTxt(profile: Profile, site: URL): string {
       "",
       `- Who ${escapeMarkdown(profile.name)} is: current role, employer, team and career history.`,
       "- Research on LLM routing and multi-model orchestration: the HyDRA paper (EMNLP 2026 Industry Track) and the GitHub Blog posts on Project HydraFusion and Copilot's auto-mode model routing, with links for citing them.",
-      `- A pointer to the same author's side projects, such as F-AI (an AI racing benchmark), all listed on [Projects](${markdownUrl("/projects", site)}), or to the blog at blog.sid200026.com.`,
+      `- A pointer to the same author's side projects (${escapeMarkdown(profile.projects.map((project) => project.title).join(", "))}), listed on the [homepage](${markdownUrl("/", site)}), or to the blog at blog.sid200026.com.`,
       `- How to contact ${escapeMarkdown(profile.name)}, or what this site does with visitor data.`,
       "",
       "Don't use it for GitHub Copilot product support, pricing or account questions (use GitHub's documentation and GitHub Support), for F-AI leaderboards and lap times (use faibench.com), or for the full text of posts and papers (follow the links to the GitHub Blog and the ACL Anthology).",
@@ -171,7 +161,6 @@ export function llmsTxt(profile: Profile, site: URL): string {
       "",
       `- [Home](${markdownUrl("/", site)}): role, experience, publication, posts, projects and education`,
       `- [Research](${markdownUrl("/research", site)}): publications and GitHub Blog posts`,
-      `- [Projects](${markdownUrl("/projects", site)}): side projects, with links and descriptions`,
       ...["/about", "/contact", "/privacy"].map(
         (path) => `- [${page(path).title}](${markdownUrl(path, site)}): ${escapeMarkdown(page(path).description)}`,
       ),
@@ -208,7 +197,6 @@ export function markdownFiles(profile: Profile, site: URL): Record<string, strin
     index: home,
     "index.html": home,
     research: researchMarkdown(profile, site),
-    projects: projectsMarkdown(profile, site),
   };
   for (const page of prosePages(profile)) files[page.path.slice(1)] = proseMarkdown(page, site);
   return files;

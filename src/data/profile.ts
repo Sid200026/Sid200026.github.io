@@ -91,7 +91,6 @@ export const profile: Profile = {
     },
   ],
 
-  // In display order. The homepage lists the first four; /projects lists all.
   projects: [
     {
       title: "F-AI",

@@ -1,5 +1,5 @@
-// Markdown versions of every page: /index.md, /research.md, /projects.md,
-// /about.md, /contact.md and /privacy.md, plus /index.html.md (the llms.txt convention
+// Markdown versions of every page: /index.md, /research.md, /about.md,
+// /contact.md and /privacy.md, plus /index.html.md (the llms.txt convention
 // for "/"). GitHub Pages serves .md files as text/markdown.
 import type { APIRoute, GetStaticPaths } from "astro";
 import { profile } from "@/data/profile";

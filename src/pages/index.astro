@@ -33,8 +33,8 @@ import { profilePageJsonLd } from "@/lib/seo";
     <LabNotes />
   </Section>
 
-  <Section label="Projects" link={{ text: "all projects", href: "/projects/" }}>
-    <ProjectList projects={profile.projects.slice(0, 4)} />
+  <Section label="Projects">
+    <ProjectList projects={profile.projects} />
   </Section>
 
   <Section label="Education">
