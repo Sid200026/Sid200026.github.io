@@ -7,7 +7,7 @@ interface HeaderProps {
 }
 
 export function Header({ profile }: HeaderProps) {
-  const { name, title, company, team, bio, avatar, socials } = profile;
+  const { name, title, company, team, bio, avatar, socials, dnsCard } = profile;
 
   return (
     <header>
@@ -38,6 +38,14 @@ export function Header({ profile }: HeaderProps) {
       </p>
 
       <SocialLinks links={socials} />
+
+      {dnsCard && (
+        <p className="mt-5 text-[12px] text-ink-dim" title="Run it in a terminal">
+          <span aria-hidden="true" className="select-none">$ </span>
+          <code className="select-all text-ink-muted">{dnsCard}</code>
+          <span className="select-none"> # try it</span>
+        </p>
+      )}
     </header>
   );
 }

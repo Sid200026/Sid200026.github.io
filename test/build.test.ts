@@ -50,6 +50,12 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
     }
   });
 
+  it("the homepage shows the DNS easter egg in HTML and Markdown", () => {
+    const command = "dig +short TXT now.sid200026.com";
+    assert.ok(visibleText(read("index.html")).includes(`$ ${command} # try it`));
+    assert.ok(read("index.md").includes(`\`${command}\``));
+  });
+
   it("the homepage JSON-LD has a contactPoint", () => {
     const [, json] = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(read("index.html")) ?? [];
     const data = JSON.parse(json);
