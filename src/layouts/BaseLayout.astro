@@ -19,9 +19,9 @@ interface Props {
 
 const { title, description, image, ogType = "website", jsonLd, noindex = false, markdown } = Astro.props;
 const footerLinks = [
-  { label: "about", href: "/about" },
-  { label: "contact", href: "/contact" },
-  { label: "privacy", href: "/privacy" },
+  { label: "about", href: "/about/" },
+  { label: "contact", href: "/contact/" },
+  { label: "privacy", href: "/privacy/" },
   { label: "llms.txt", href: "/llms.txt" },
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);

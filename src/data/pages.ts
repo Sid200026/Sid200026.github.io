@@ -71,7 +71,7 @@ export function prosePages(profile: Profile): ProsePage[] {
               links: [
                 { text: publication.title, href: publication.href },
                 { text: "blog.sid200026.com", href: "https://blog.sid200026.com" },
-                { text: "research", href: "/research" },
+                { text: "research", href: "/research/" },
               ],
             },
           ],
@@ -143,7 +143,7 @@ export function prosePages(profile: Profile): ProsePage[] {
           paragraphs: [
             {
               text: "There is no contact form here, so nothing you type on this site is collected. The {link} explains what happens when you visit.",
-              links: [{ text: "privacy page", href: "/privacy" }],
+              links: [{ text: "privacy page", href: "/privacy/" }],
             },
           ],
         },

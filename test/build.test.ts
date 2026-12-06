@@ -45,7 +45,7 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
     const html = read("index.html");
     assert.ok(html.includes('<link rel="alternate" type="text/markdown" href="https://sid200026.com/index.md">'));
     assert.ok(html.includes('<link rel="describedby" href="https://sid200026.com/llms.txt">'));
-    for (const href of ["/about", "/contact", "/privacy", "/llms.txt"]) {
+    for (const href of ["/about/", "/contact/", "/privacy/", "/research/", "/llms.txt"]) {
       assert.ok(html.includes(`href="${href}"`), href);
     }
   });
