@@ -50,6 +50,15 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
     }
   });
 
+  it("every page's footer shows the DNS easter egg, and index.md has it too", () => {
+    const command = "dig +short TXT now.sid200026.com";
+    for (const page of ["index.html", "research/index.html", "about/index.html", "404.html"]) {
+      const footer = /<footer[\s\S]*?<\/footer>/.exec(read(page))?.[0] ?? "";
+      assert.ok(visibleText(footer).includes(`$ ${command} # try it`), page);
+    }
+    assert.ok(read("index.md").includes(`\`${command}\``));
+  });
+
   it("the homepage JSON-LD has a contactPoint", () => {
     const [, json] = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(read("index.html")) ?? [];
     const data = JSON.parse(json);

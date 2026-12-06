@@ -37,6 +37,11 @@ Role summaries support inline links via ordered `{link}` placeholders:
 
 Setting `current: true` marks the role with a green tick in the timeline.
 
+The footer's easter egg, `dig +short TXT now.sid200026.com` (`dnsCard`), prints
+TXT records kept in Azure DNS, not in this repo. When the bio or socials change,
+update those records too. Resolvers shuffle them, so each line starts with its
+own label (`github=`, `whoami=`, …) and must be plain ASCII.
+
 A project has a `tagline` (at most 120 characters, two lines in the homepage
 list) and a full `description` (shown on `/about` and in the Markdown).
 

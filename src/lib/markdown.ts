@@ -90,6 +90,7 @@ export function homeMarkdown(profile: Profile, site: URL): string {
     `> ${escapeMarkdown(`${profile.title} at ${profile.company} · ${profile.team}`)}`,
     escapeMarkdown(profile.bio),
     socials,
+    ...(profile.dnsCard ? [`Or from a terminal: \`${profile.dnsCard}\``] : []),
     `## Experience\n\n${experience}`,
     `## Publication\n\n${profile.publications.map((p) => publicationLine(p, site)).join("\n")}`,
     `## Lab notes\n\nPosts on ${link({ text: "blog.sid200026.com", href: "https://blog.sid200026.com" }, site)}:\n\n${postLines(profile, site)}`,

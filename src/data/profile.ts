@@ -15,6 +15,10 @@ export const profile: Profile = {
     { label: "email", href: "mailto:siddharthsingharoy@gmail.com", icon: "email" },
   ],
 
+  // Lines are TXT records on now.sid200026.com. Resolvers shuffle them, so each
+  // starts with its own label (github=, whoami=, ...) and reads fine in any order.
+  dnsCard: "dig +short TXT now.sid200026.com",
+
   companies: [
     {
       name: "Microsoft",
