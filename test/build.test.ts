@@ -50,9 +50,12 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
     }
   });
 
-  it("the homepage shows the DNS easter egg in HTML and Markdown", () => {
+  it("every page's footer shows the DNS easter egg, and index.md has it too", () => {
     const command = "dig +short TXT now.sid200026.com";
-    assert.ok(visibleText(read("index.html")).includes(`$ ${command} # try it`));
+    for (const page of ["index.html", "research/index.html", "about/index.html", "404.html"]) {
+      const footer = /<footer[\s\S]*?<\/footer>/.exec(read(page))?.[0] ?? "";
+      assert.ok(visibleText(footer).includes(`$ ${command} # try it`), page);
+    }
     assert.ok(read("index.md").includes(`\`${command}\``));
   });
 

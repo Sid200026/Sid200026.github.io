@@ -93,6 +93,13 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
             </a>
           ))
         }
+        {
+          profile.dnsCard && (
+            <p class="basis-full text-ink-dim sm:ml-auto sm:basis-auto" title="Run it in a terminal">
+              <span aria-hidden="true" class="select-none">$ </span><code class="select-all text-ink-muted">{profile.dnsCard}</code> <span class="select-none whitespace-nowrap"># try it</span>
+            </p>
+          )
+        }
       </footer>
     </main>
     <script is:inline>

@@ -114,7 +114,7 @@ export interface Profile {
   socials: SocialLink[];
   /**
    * Easter egg: a shell command that prints a contact card from DNS TXT records
-   * (set in the Azure DNS zone, not in this repo). Shown under the social links.
+   * (set in the Azure DNS zone, not in this repo). Shown in every page's footer.
    */
   dnsCard?: string;
   companies: Company[];
