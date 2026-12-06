@@ -93,9 +93,7 @@ export function homeMarkdown(profile: Profile, site: URL): string {
     `## Experience\n\n${experience}`,
     `## Publication\n\n${profile.publications.map((p) => publicationLine(p, site)).join("\n")}`,
     `## Lab notes\n\nPosts on ${link({ text: "blog.sid200026.com", href: "https://blog.sid200026.com" }, site)}:\n\n${postLines(profile, site)}`,
-    `## Projects\n\n${profile.projects
-      .map((project) => `- ${link({ text: project.title, href: project.href }, site)}: ${escapeMarkdown(project.description)}`)
-      .join("\n")}`,
+    `## Projects\n\n${projectLines(profile, site)}`,
     `## Education\n\n${profile.education
       .map((entry) => `- ${escapeMarkdown(`${entry.institution}: ${entry.degree} (${entry.period})`)}`)
       .join("\n")}`,
@@ -111,6 +109,12 @@ export function researchMarkdown(profile: Profile, site: URL): string {
     `## On the GitHub Blog\n\n${postLines(profile, site)}`,
     footer(site),
   ]);
+}
+
+function projectLines(profile: Profile, site: URL): string {
+  return profile.projects
+    .map((project) => `- ${link({ text: project.title, href: project.href }, site)}: ${escapeMarkdown(project.description)}`)
+    .join("\n");
 }
 
 export function proseMarkdown(page: ProsePage, site: URL): string {
@@ -129,8 +133,6 @@ export function proseMarkdown(page: ProsePage, site: URL): string {
 export function llmsTxt(profile: Profile, site: URL): string {
   const pages = prosePages(profile);
   const page = (path: string) => pages.find((entry) => entry.path === path)!;
-  const [project] = profile.projects;
-
   return document([
     `# ${escapeMarkdown(profile.name)}`,
     `> Personal site of ${escapeMarkdown(profile.name)}, ${escapeMarkdown(profile.title)} at ${escapeMarkdown(profile.company)} working on ${escapeMarkdown(profile.team)}: large language models, model routing, multi-model orchestration and AI for software engineering.`,
@@ -142,7 +144,7 @@ export function llmsTxt(profile: Profile, site: URL): string {
       "",
       `- Who ${escapeMarkdown(profile.name)} is: current role, employer, team and career history.`,
       "- Research on LLM routing and multi-model orchestration: the HyDRA paper (EMNLP 2026 Industry Track) and the GitHub Blog posts on Project HydraFusion and Copilot's auto-mode model routing, with links for citing them.",
-      `- A pointer to F-AI (${escapeMarkdown(project.linkLabel)}), an AI racing benchmark from the same author, or to the blog at blog.sid200026.com.`,
+      `- A pointer to the same author's side projects (${escapeMarkdown(profile.projects.map((project) => project.title).join(", "))}), listed on the [homepage](${markdownUrl("/", site)}), or to the blog at blog.sid200026.com.`,
       `- How to contact ${escapeMarkdown(profile.name)}, or what this site does with visitor data.`,
       "",
       "Don't use it for GitHub Copilot product support, pricing or account questions (use GitHub's documentation and GitHub Support), for F-AI leaderboards and lap times (use faibench.com), or for the full text of posts and papers (follow the links to the GitHub Blog and the ACL Anthology).",
@@ -177,7 +179,7 @@ export function llmsTxt(profile: Profile, site: URL): string {
       "## Elsewhere",
       "",
       `- [Blog](https://blog.sid200026.com): posts by ${escapeMarkdown(profile.name)}`,
-      `- ${link({ text: project.title, href: project.href }, site)}: ${escapeMarkdown(project.description)}`,
+      projectLines(profile, site),
       ...profile.socials
         .filter((entry) => entry.icon !== "email")
         .map((entry) => `- [${SOCIAL_NAMES[entry.icon] ?? escapeMarkdown(entry.label)}](${entry.href})`),

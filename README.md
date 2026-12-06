@@ -37,6 +37,9 @@ Role summaries support inline links via ordered `{link}` placeholders:
 
 Setting `current: true` marks the role with a green tick in the timeline.
 
+A project has a `tagline` (at most 120 characters, two lines in the homepage
+list) and a full `description` (shown on `/about` and in the Markdown).
+
 ## Agents: Markdown, llms.txt and trust pages
 
 Every page also has a Markdown version, built from the same data:
