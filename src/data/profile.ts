@@ -76,6 +76,15 @@ export const profile: Profile = {
   // Newest first.
   posts: [
     {
+      title: "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      source: "GitHub Blog",
+      description:
+        "How Copilot Fusion chooses models, workflows, and reasoning effort turn by turn, and how Fusion Max ranked first on the Artificial Analysis Coding Agent Index.",
+      date: "December 2026",
+      isoDate: "2026-12-07",
+      href: "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+    },
+    {
       title: "Project HydraFusion: Frontier quality via multi-model orchestration",
       source: "GitHub Blog",
       description:
