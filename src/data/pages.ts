@@ -150,13 +150,24 @@ export function prosePages(profile: Profile): ProsePage[] {
     {
       path: "/privacy",
       title: "Privacy",
-      description: `What sid200026.com collects when you visit: no accounts, cookies or analytics.`,
+      description: "How sid200026.com, its blog and Formula-AI count page views without cookies or visitor identifiers.",
       sections: [
         {
           heading: "Summary",
           paragraphs: [
             {
-              text: "This is a personal site made of static pages. It has no accounts, forms, advertising, cookies or analytics, and the site itself collects nothing about you.",
+              text: "sid200026.com, blog.sid200026.com and faibench.com use a shared counter to keep daily totals of page views and referring sites. The counter uses no cookies or visitor identifiers.",
+            },
+          ],
+        },
+        {
+          heading: "Page views",
+          paragraphs: [
+            {
+              text: "Your browser sends the page path and the referring site's domain, if available, to the counter on blog.sid200026.com. It stores daily totals by website and path and by website and referring domain. It does not store IP addresses, browser details, query strings or full referring URLs. Only the site owner can see the totals.",
+            },
+            {
+              text: "A flag in sessionStorage counts each page once per browser tab. The counter skips browsers with Do Not Track or Global Privacy Control enabled, as well as automated browsers.",
             },
           ],
         },
@@ -164,8 +175,11 @@ export function prosePages(profile: Profile): ProsePage[] {
           heading: "Hosting",
           paragraphs: [
             {
-              text: "The pages are served by GitHub Pages. Like any web host, GitHub receives technical data such as your IP address when it serves a page, and handles it under the {link}.",
-              links: [{ text: "GitHub General Privacy Statement", href: GITHUB_PRIVACY }],
+              text: "GitHub Pages serves sid200026.com. Microsoft Azure serves the blog, the counter and faibench.com. These services receive technical data such as your IP address and handle it under the {link} and the {link}.",
+              links: [
+                { text: "GitHub General Privacy Statement", href: GITHUB_PRIVACY },
+                { text: "Microsoft Privacy Statement", href: "https://privacy.microsoft.com/privacystatement" },
+              ],
             },
           ],
         },
