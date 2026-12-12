@@ -1,0 +1,122 @@
+.hydra {
+  color: var(--color-live);
+  --travel: 1.5s;
+}
+.hydra:disabled {
+  cursor: default;
+}
+.hydra .route {
+  color: var(--color-ink-muted);
+}
+.hydra .route[data-selected] {
+  color: var(--color-live);
+}
+.hydra .route:not([data-selected]) :is(.signal, .levels),
+.hydra :is(.packet, .incoming) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hydra .route {
+    transition: color 0.25s;
+  }
+  .hydra[data-running] [data-selected] .trace {
+    stroke-dasharray: 100;
+    animation: draw-route var(--travel) ease-in-out;
+  }
+  .hydra[data-running] [data-selected] :is(.packet, .incoming) {
+    stroke-dasharray: 0.1 101;
+    animation: send-query var(--travel) ease-in-out;
+  }
+  .hydra[data-running] [data-selected] .packet {
+    animation-name: send-to-model;
+  }
+  .hydra[data-running] [data-selected] .levels rect {
+    transform-origin: bottom;
+    transform-box: fill-box;
+    animation: predict var(--travel) ease-in-out;
+  }
+  .hydra[data-running] [data-selected] .model {
+    animation: receive var(--travel) ease-in-out;
+  }
+}
+
+@keyframes send-query {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  5%,
+  19% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes predict {
+  0%,
+  18% {
+    transform: scaleY(0.2);
+  }
+  34% {
+    transform: scaleY(1.12);
+  }
+  43%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@keyframes draw-route {
+  0%,
+  39% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  42% {
+    opacity: 1;
+  }
+  79%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes send-to-model {
+  0%,
+  39% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  42%,
+  73% {
+    opacity: 1;
+  }
+  79%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes receive {
+  0%,
+  71% {
+    color: var(--color-ink-muted);
+    transform: translateY(0);
+  }
+  82% {
+    color: var(--color-live);
+    transform: translateY(-3px);
+  }
+  95%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hydra * {
+    transition-property: none;
+  }
+}

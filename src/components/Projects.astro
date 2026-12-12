@@ -1,5 +1,10 @@
 ---
 import { profile } from "@/data/profile";
+import { circuit, laps, start } from "@/data/austria";
+
+function lapTime(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${(seconds % 60).toFixed(3).padStart(6, "0")}`;
+}
 ---
 
 <ul class="grid gap-x-5 gap-y-6 sm:grid-cols-2">
@@ -16,7 +21,7 @@ import { profile } from "@/data/profile";
             type="button"
             data-preview="lap"
             class="absolute inset-0 size-full focus-visible:-outline-offset-3"
-            aria-label="Toggle illustrative F-AI lap"
+            aria-label={`Toggle F-AI replay at the Red Bull Ring, Austria. ${laps.map(lap => lap.name + " " + lapTime(lap.seconds)).join(", ")}`}
             aria-pressed="false"
           >
             <span class="absolute bottom-2 left-2.5 flex items-center gap-1.5 rounded-md border border-white/25 bg-black/80 px-2 py-1 text-[11px] leading-4 text-white">
@@ -26,13 +31,36 @@ import { profile } from "@/data/profile";
               Replay
             </span>
             <span hidden data-slide class="absolute inset-0 bg-surface">
-              <svg viewBox="0 0 350 170" fill="none" class="size-full" aria-hidden="true">
-                <path id="lap-path" d="M61 127 Q30 126 42 94 L62 47 Q69 30 89 34 L155 51 Q174 56 183 43 Q195 24 219 30 L290 50 Q323 60 301 86 L263 124 Q247 141 227 132 L196 118 Q181 111 170 121 Q158 130 137 129Z" stroke="var(--color-edge)" stroke-width="14" stroke-linejoin="round" />
-                <use href="#lap-path" stroke="var(--color-ink-muted)" stroke-width="1.3" stroke-dasharray="5 4" />
-                <path d="M93 120v16" stroke="currentColor" stroke-width="4" stroke-dasharray="3 2" />
-                <circle r="5" fill="var(--color-live)" />
-                <circle r="6" fill="#fa5359" stroke="var(--color-canvas)" stroke-width="1.5" />
-                <text x="175" y="89" text-anchor="middle" font-size="12" fill="currentColor">DEMO LAP</text>
+              <svg viewBox="0 0 360 240" fill="none" class="size-full" aria-hidden="true">
+                <defs>
+                  <path id="lap-path" d={circuit} />
+                  <pattern id="lap-dots" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <circle cx="5" cy="5" r=".8" fill="var(--color-ink-muted)" opacity=".24" />
+                  </pattern>
+                </defs>
+                <rect width="360" height="240" fill="url(#lap-dots)" />
+                <path fill="#ed3347" d="M16 16h21v14H16z" />
+                <path fill="white" d="M16 20.7h21v4.6H16z" />
+                <text x="46" y="28" fill="currentColor" font-size="14" font-weight="600">Red Bull Ring</text>
+                <text x="344" y="27" text-anchor="end" fill="var(--color-ink-muted)" font-size="11">AUSTRIA · 12×</text>
+                <use href="#lap-path" stroke="var(--color-edge)" stroke-width="11" stroke-linejoin="round" />
+                <use href="#lap-path" stroke="var(--color-surface)" stroke-width="8" stroke-linejoin="round" />
+                <use href="#lap-path" stroke="var(--color-ink-muted)" stroke-width="1.2" stroke-dasharray="3 4" opacity=".65" />
+                <g transform={`translate(${start.join(" ")}) rotate(-27)`}>
+                  <path d="M0 -6V6" stroke="currentColor" stroke-width="4" />
+                  <path d="M-1 -6V6M1 -4V6" stroke="var(--color-canvas)" stroke-width="2" stroke-dasharray="2 2" />
+                </g>
+                {laps.map((lap, index) => (
+                  <g class={index === 0 ? "text-[#f34b53]" : "text-live"}>
+                    <use data-trail href="#lap-path" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <circle data-car r="5.5" fill="currentColor" stroke="var(--color-surface)" stroke-width="1.6" />
+                    <g transform={`translate(${15 + index * 177} 219)`}>
+                      <circle r="4" fill="currentColor" />
+                      <text x="10" y="4" font-size="11" fill="var(--color-ink)">{lap.name}</text>
+                      <text x="151" y="4" font-size="11" fill="var(--color-ink-soft)" text-anchor="end">{lapTime(lap.seconds)}</text>
+                    </g>
+                  </g>
+                ))}
               </svg>
             </span>
           </button>
@@ -49,23 +77,37 @@ import { profile } from "@/data/profile";
 </ul>
 
 <script>
+  import { laps } from "@/data/austria";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   function runLap(path: SVGPathElement) {
-    const cars = path.parentElement!.querySelectorAll("circle");
+    const svg = path.ownerSVGElement!;
+    const cars = svg.querySelectorAll("[data-car]");
+    const trails = svg.querySelectorAll("[data-trail]");
     const length = path.getTotalLength();
-    const start = performance.now();
+    const startTime = performance.now();
+    const duration = Math.max(...laps.map((lap) => lap.seconds));
     let frame: number;
-    function lap(now: number) {
-      const progress = (now - start) / 5600;
-      cars.forEach((car, index) => {
-        const point = path.getPointAtLength(((progress + (index ? 0 : 0.07)) % 1) * length);
-        car.setAttribute("cx", String(point.x));
-        car.setAttribute("cy", String(point.y));
+
+    function draw(now: number) {
+      // Replay both timed runs against the same clock. Pause briefly at the finish.
+      const elapsed = Math.max(0, now - startTime) / 1000;
+      const time = reducedMotion.matches ? duration * 0.7 : (elapsed * 12) % (duration + 8);
+      laps.forEach(({ seconds, distances }, index) => {
+        const sample = Math.min(time / seconds, 1) * (distances.length - 1);
+        const i = Math.min(Math.floor(sample), distances.length - 2);
+        const progress = distances[i] + (distances[i + 1] - distances[i]) * (sample - i);
+        const distance = progress / 10000 * length;
+        const { x, y } = path.getPointAtLength(distance);
+        cars[index].setAttribute("cx", String(x));
+        cars[index].setAttribute("cy", String(y));
+        const trail = Math.min(24, distance);
+        trails[index].setAttribute("stroke-dasharray", `${trail} ${length}`);
+        trails[index].setAttribute("stroke-dashoffset", String(trail - distance));
       });
-      if (!reducedMotion.matches) frame = requestAnimationFrame(lap);
+      if (!reducedMotion.matches) frame = requestAnimationFrame(draw);
     }
-    lap(start);
+    draw(startTime);
     return () => cancelAnimationFrame(frame);
   }
 

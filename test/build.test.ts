@@ -95,6 +95,19 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
     }
   });
 
+  it("renders the routing diagram on both pages and ships the Austrian replay", () => {
+    for (const page of ["index.html", "research/index.html"]) {
+      const html = read(page);
+      assert.match(html, /aria-label="HyDRA routing demo/);
+      assert.equal(html.match(/class="route"/g)?.length, 3);
+      assert.equal(html.match(/class="route" data-selected/g)?.length, 1);
+    }
+    const home = read("index.html");
+    assert.match(home, /Red Bull Ring, Austria/);
+    assert.equal(home.match(/<circle data-car/g)?.length, 2);
+    assert.match(read("red-bull-ring-LICENSE.txt"), /Tomislav Bacinger/);
+  });
+
   it("the homepage JSON-LD has a contactPoint", () => {
     const [, json] = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(read("index.html")) ?? [];
     const data = JSON.parse(json);

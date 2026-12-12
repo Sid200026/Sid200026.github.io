@@ -48,10 +48,18 @@ A project has a `tagline` (at most 120 characters), matching 3:2 screenshots in
 Markdown. The images follow the site's theme toggle. Screenshots link to the
 project unless `preview: "lap"` enables the F-AI replay.
 
+The Austria replay uses two F-AI Red Bull Ring runs at 12× speed.
+[`src/data/austria.ts`](src/data/austria.ts) contains the simplified 2D circuit
+and progress samples from each run. Both markers follow the centreline, so
+the replay shows relative pace without reproducing lateral movement.
+The [circuit licence](public/red-bull-ring-LICENSE.txt) ships with the site.
+
 Publications support optional `pdf` and `bibtex` fields. For HyDRA the
 [citation](https://aclanthology.org/2026.emnlp-industry.82.bib) is stored locally
 so copying it does not require another network request. Use
-`illustration: "routing"` for the routing diagram.
+`illustration: "routing"` for the HyDRA diagram. It cycles through three
+illustrative requests on first view. Click or tap for another example.
+Both previews respect the visitor's reduced-motion preference.
 
 Lab notes use the three newest entries from the blog's `posts.json`. If the
 feed is unavailable at build time, the list falls back to `profile.posts`.

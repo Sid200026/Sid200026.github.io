@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { Publication } from "@/data/types";
-import { CopyIcon, RoutingDiagram } from "./icons";
+import { CopyIcon } from "./icons";
+import { RoutingDiagram } from "./RoutingDiagram";
 
 function PublicationCard({
   title,
@@ -69,9 +70,7 @@ function PublicationCard({
           )}
         </div>
       </div>
-      {illustration === "routing" && (
-        <RoutingDiagram className="absolute top-1.5 right-3 w-16 text-ink-muted min-[370px]:w-20 sm:static sm:w-1/4" />
-      )}
+      {illustration === "routing" && <RoutingDiagram />}
     </article>
   );
 }
