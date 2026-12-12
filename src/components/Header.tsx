@@ -9,15 +9,13 @@ export function Header({ profile }: { profile: Profile }) {
     <header id="profile" className="scroll-mt-20">
       <div className="flex items-center gap-3 min-[370px]:gap-4 sm:gap-6">
         <div className="relative size-15 shrink-0 min-[370px]:size-18 sm:size-24">
-          <div className="size-full overflow-hidden rounded-full border border-hairline">
-            <img
-              src={avatar}
-              alt={name}
-              width={96}
-              height={96}
-              className="size-full origin-[46%_29%] scale-[1.95] object-cover"
-            />
-          </div>
+          <img
+            src={avatar}
+            alt={name}
+            width={96}
+            height={96}
+            className="size-full rounded-full border border-hairline object-cover"
+          />
           <span className="absolute right-1 bottom-1 size-2.5 rounded-full bg-live ring-3 ring-canvas sm:right-2 sm:bottom-2 sm:size-3.5 sm:ring-4" />
         </div>
         <div>
