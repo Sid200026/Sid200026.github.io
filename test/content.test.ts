@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { postDate, recentPosts, type BlogPost } from "../src/lib/labNotes.ts";
 import { profile } from "../src/data/profile.ts";
 import { email, prosePages } from "../src/data/pages.ts";
 import { pageHints } from "../src/data/routes.ts";
@@ -30,10 +31,39 @@ const visibleText = (page: ReturnType<typeof prosePages>[number]) =>
     .join(" ");
 
 describe("projects", () => {
-  it("have taglines short enough for two lines in the homepage list", () => {
+  it("have short taglines for the homepage grid", () => {
     for (const project of profile.projects) {
       assert.ok(project.tagline.length <= 120, `${project.title}: ${project.tagline.length} characters`);
     }
+  });
+});
+
+describe("Lab notes", () => {
+  const post: BlogPost = {
+    title: "A sample post",
+    url: "https://blog.sid200026.com/sample/",
+    date: "2026-12-07",
+    datePrecision: "day",
+    external: false,
+  };
+
+  it("keeps absolute dates in static HTML and only uses relative dates for recent days", () => {
+    assert.equal(postDate(post).label, "Dec 07, 2026");
+    assert.equal(postDate(post, Date.parse("2026-12-07")).label, "Today");
+    assert.equal(postDate(post, Date.parse("2026-12-08")).label, "Yesterday");
+    assert.equal(postDate(post, Date.parse("2026-12-12")).label, "5 days ago");
+    assert.equal(postDate(post, Date.parse("2027-01-06")).recent, false);
+    assert.equal(postDate(post, Date.parse("2026-12-06")).recent, false);
+    const month = postDate({ date: "2026-12-01", datePrecision: "month" }, Date.parse("2026-12-12"));
+    assert.equal(month.label, "Dec 2026");
+    assert.equal(month.date, "2026-12");
+  });
+
+  it("ignores malformed feeds and unsafe links before limiting the result", () => {
+    assert.deepEqual(recentPosts(null, 3), []);
+    assert.deepEqual(recentPosts({ posts: {} }, 3), []);
+    const posts = [null, {}, { ...post, url: "javascript:void(0)" }, { ...post, date: "invalid" }, post, post];
+    assert.deepEqual(recentPosts({ posts }, 1), [post]);
   });
 });
 

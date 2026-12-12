@@ -2,23 +2,26 @@ import type { ReactNode } from "react";
 import type { InlineLink } from "@/data/types";
 
 interface SectionProps {
+  id?: string;
   label: string;
-  /** Optional link shown at the right end of the section heading. */
   link?: InlineLink;
   children: ReactNode;
 }
 
-export function Section({ label, link, children }: SectionProps) {
+export function Section({ id, label, link, children }: SectionProps) {
   return (
-    <section className="mt-16">
-      <div className="mb-7 flex items-baseline justify-between gap-4 border-b border-hairline pb-3">
-        <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</h2>
+    <section id={id} className="mt-9 scroll-mt-5 sm:mt-11">
+      <div className="mb-4 flex items-center gap-2.5 sm:mb-[18px] sm:gap-4">
+        <h2 className="flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.14em] sm:text-xs">
+          <span aria-hidden className="tracking-[-0.1em] text-live">
+            //
+          </span>
+          {label}
+        </h2>
+        <span className="h-px flex-1 bg-hairline" />
         {link && (
-          <a
-            href={link.href}
-            className="text-[12px] text-ink-muted transition-colors duration-200 hover:text-ink"
-          >
-            {link.text} <span aria-hidden>→</span>
+          <a href={link.href} className="text-[11px] text-ink-muted transition-colors hover:text-live sm:text-xs">
+            {link.text} <span aria-hidden>{link.href.startsWith("/") ? "→" : "↗"}</span>
           </a>
         )}
       </div>

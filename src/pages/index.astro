@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import CommandPalette from "@/components/CommandPalette.astro";
 import { Header } from "@/components/Header";
 import { Section } from "@/components/Section";
 import { Experience } from "@/components/Experience";
 import { Publications } from "@/components/Publications";
-import { ProjectList } from "@/components/Projects";
+import Projects from "@/components/Projects.astro";
 import LabNotes from "@/components/LabNotes.astro";
 import { EducationList } from "@/components/EducationList";
 import { profile } from "@/data/profile";
@@ -19,25 +20,26 @@ import { profilePageJsonLd } from "@/lib/seo";
   markdown="/index.md"
   jsonLd={profilePageJsonLd(profile, Astro.site!)}
 >
+  <CommandPalette slot="controls" />
   <Header profile={profile} />
 
-  <Section label="Experience">
-    <Experience companies={profile.companies} />
-  </Section>
-
-  <Section label="Publication" link={{ text: "papers & posts", href: "/research/" }}>
+  <Section id="research" label="Research" link={{ text: "Papers & posts", href: "/research/" }}>
     <Publications publications={profile.publications} />
   </Section>
 
-  <Section label="Lab notes" link={{ text: "blog.sid200026.com", href: "https://blog.sid200026.com" }}>
+  <Section id="projects" label="Projects">
+    <Projects />
+  </Section>
+
+  <Section id="lab-notes" label="Lab notes" link={{ text: "All writing", href: "https://blog.sid200026.com" }}>
     <LabNotes />
   </Section>
 
-  <Section label="Projects">
-    <ProjectList projects={profile.projects} />
+  <Section id="experience" label="Experience">
+    <Experience companies={profile.companies} />
   </Section>
 
-  <Section label="Education">
+  <Section id="education" label="Education">
     <EducationList entries={profile.education} />
   </Section>
 </BaseLayout>

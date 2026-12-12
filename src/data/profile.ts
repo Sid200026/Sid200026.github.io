@@ -9,10 +9,10 @@ export const profile: Profile = {
   avatar: "/me.jpg",
 
   socials: [
-    { label: "github", href: "https://github.com/Sid200026", icon: "github" },
-    { label: "linkedin", href: "https://www.linkedin.com/in/sid200026", icon: "linkedin" },
-    { label: "x", href: "https://x.com/Sid200026", icon: "x" },
-    { label: "email", href: "mailto:siddharthsingharoy@gmail.com", icon: "email" },
+    { label: "GitHub", href: "https://github.com/Sid200026", icon: "github" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/sid200026", icon: "linkedin" },
+    { label: "X", href: "https://x.com/Sid200026", icon: "x" },
+    { label: "Email", href: "mailto:siddharthsingharoy@gmail.com", icon: "email" },
   ],
 
   // Lines are TXT records on now.sid200026.com. Resolvers shuffle them, so each
@@ -22,11 +22,12 @@ export const profile: Profile = {
   companies: [
     {
       name: "Microsoft",
+      logo: "microsoft",
       period: "2022 — Present",
       roles: [
         {
           title: "Research Scientist 2",
-          period: "Jul 2025 —",
+          period: "Jul 2025 — Present",
           current: true,
           summary: "GitHub Copilot — {link} and {link}.",
           summaryLinks: [
@@ -57,8 +58,9 @@ export const profile: Profile = {
     },
     {
       name: "NatWest Group",
+      logo: "natwest",
       period: "2021",
-      roles: [{ title: "Software Engineer Intern", period: "May — Jul" }],
+      roles: [{ title: "Software Engineer Intern", period: "May — Jul 2021" }],
     },
   ],
 
@@ -69,6 +71,29 @@ export const profile: Profile = {
       selfAuthor: "S. Singha Roy",
       identifier: "EMNLP 2026 Industry Track",
       date: "October 2026",
+      illustration: "routing",
+      pdf: "https://aclanthology.org/2026.emnlp-industry.82.pdf",
+      bibtex: `@inproceedings{garg-etal-2026-hydra,
+    title = "{H}y{DRA}: Hybrid Dynamic Routing Architecture for Heterogeneous {LLM} Pools",
+    author = "Garg, Aashna  and
+      Roy, Siddharth Singha  and
+      Fu, Shengyu  and
+      Brancasi, Federico  and
+      Jang, Jinu  and
+      Cianci, Giuseppe",
+    editor = "Atanasova, Pepa  and
+      Haffari, Gholamreza  and
+      Wang, Minghan",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-industry.82/",
+    doi = "10.18653/2026.emnlp-industry.82",
+    pages = "1377--1402",
+    ISBN = "979-8-89176-460-6"
+}`,
       href: "https://aclanthology.org/2026.emnlp-industry.82/",
     },
   ],
@@ -112,12 +137,13 @@ export const profile: Profile = {
         "F1, for AI. A racing benchmark where AI models read live telemetry and control steering, throttle, braking and hybrid boost to set the fastest clean lap, in a simulator based on the 2026 F1 rules.",
       href: "https://faibench.com",
       linkLabel: "faibench.com",
-      thumbnail: { light: "/thumbs/fai-light.png", dark: "/thumbs/fai-dark.png" },
+      preview: "lap",
       image: {
-        src: "/faibench.png",
+        dark: "/thumbs/fai-dark.png",
+        light: "/thumbs/fai-light.png",
         alt: "F-AI replay: a race car chasing a ghost car",
-        width: 860,
-        height: 418,
+        width: 360,
+        height: 240,
       },
     },
     {
@@ -128,12 +154,12 @@ export const profile: Profile = {
         "Doomscrolling, but for AI research. New papers, AI news and markets, one full-screen card at a time, refreshed every hour from 31 sources. It uses no LLM tokens, and personalization stays on your device.",
       href: "https://doomscroll.sid200026.com",
       linkLabel: "doomscroll.sid200026.com",
-      thumbnail: { light: "/thumbs/feedforward-light.png", dark: "/thumbs/feedforward-dark.png" },
       image: {
-        src: "/feedforward.png",
-        alt: "Three Feedforward screens: a paper card, a trending Hacker News thread and a paper's details",
-        width: 860,
-        height: 418,
+        dark: "/thumbs/feedforward-dark.webp",
+        light: "/thumbs/feedforward-light.webp",
+        alt: "Feedforward’s Papers, For You and Markets feeds on three mobile screens",
+        width: 900,
+        height: 600,
       },
     },
   ],

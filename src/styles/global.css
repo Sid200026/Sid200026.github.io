@@ -9,26 +9,22 @@
   /* light-dark(<light>, <dark>): resolved from the root's color-scheme below.
      Shared with blog.sid200026.com: a white page in light mode, near-black
      with a soft blue glow in dark mode. */
-  --color-canvas: light-dark(#ffffff, #07080a);
-  --color-surface: light-dark(#f5f5f5, #0f1117);
-  --color-hairline: light-dark(#ebebeb, #1b1e26);
-  --color-edge: light-dark(#d4d4d4, #2a2e39);
+  --color-canvas: light-dark(#ffffff, #090b10);
+  --color-surface: light-dark(#f5f5f5, #11151d);
+  --color-hairline: light-dark(#dfe3e8, #303540);
+  --color-edge: light-dark(#d4d4d4, #424854);
   --color-ink: light-dark(#111111, #e7e9ee);
   --color-ink-bright: light-dark(#000000, #ffffff);
   --color-ink-emph: light-dark(#222222, #d3d6df);
   --color-ink-link: light-dark(#2e2e2e, #c4c9d6);
-  --color-ink-soft: light-dark(#333333, #a9aec0);
-  --color-ink-muted: light-dark(#6b6b6b, #8b90a0);
-  --color-ink-dim: light-dark(#9a9a9a, #5a5f6e);
+  --color-ink-soft: light-dark(#333333, #bec3ce);
+  --color-ink-muted: light-dark(#6b6b6b, #a0a7b6);
+  --color-ink-dim: light-dark(#686e78, #979faf);
   --color-ink-faint: light-dark(#b5b5b5, #3a3e4a);
-  --color-card-top: light-dark(#ffffff, #0f1117);
+  --color-card-top: light-dark(#ffffff, #11151d);
   --color-card-bottom: light-dark(#fafafa, #0b0c10);
-  --color-live: light-dark(#1a7f37, #3fb950);
-  --color-glow: light-dark(transparent, rgb(120 140 255 / 0.2));
-
-  /* Lifts the dark project screenshots off the white page; dark mode needs none. */
-  --shadow-thumb: 0 1px 2px light-dark(rgb(0 0 0 / 0.08), transparent),
-    0 6px 14px -6px light-dark(rgb(0 0 0 / 0.28), transparent);
+  --color-live: light-dark(#067451, #64deaa);
+  --color-glow: light-dark(transparent, rgb(120 140 255 / 0.14));
 }
 
 /* light:…, for the light theme, whether the system or the toggle picked it. */
@@ -69,11 +65,20 @@
     scroll-behavior: smooth;
   }
 
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-live);
+    outline-offset: 3px;
+  }
+
   body {
     @apply bg-canvas text-ink font-mono;
     font-size: 14px;
     line-height: 1.7;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.025em;
   }
 
   @media (min-width: 640px) {
@@ -101,5 +106,15 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply overflow-hidden rounded-xl border border-hairline bg-surface;
+  }
+
+  .action {
+    @apply inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-hairline bg-canvas px-2.5 py-2 text-xs leading-none transition-colors hover:border-live hover:bg-live/10 hover:text-live;
   }
 }

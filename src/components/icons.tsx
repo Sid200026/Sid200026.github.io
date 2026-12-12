@@ -59,3 +59,65 @@ export const socialIcons: Record<SocialIcon, ComponentType<IconProps>> = {
   x: XIcon,
   email: EmailIcon,
 };
+
+export function CopyIcon(props: IconProps) {
+  return (
+    <svg {...base(props)} fill="none" stroke="currentColor" strokeWidth="1.3">
+      <rect x="5.5" y="5.5" width="9" height="9" rx="1.5" />
+      <path d="M10.5 4V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h1" />
+    </svg>
+  );
+}
+
+export function NatWestIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <path fill="#e83549" d="M6 2h12l-6 10H0z" />
+      <path fill="#be1d43" d="m18 2 6 10-6 10-6-10z" />
+      <path fill="#ec5460" d="M0 12h12l6 10H6z" />
+      <path fill="#981538" d="M6 2h12l-6 4zM24 12l-6 10v-7zM0 12l6 10v-7z" />
+    </svg>
+  );
+}
+
+export function RoutingDiagram(props: IconProps) {
+  return (
+    <svg viewBox="0 0 184 156" aria-hidden fill="none" {...props}>
+      <defs>
+        <pattern id="routing-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r=".85" fill="currentColor" opacity=".35" />
+        </pattern>
+        <g
+          id="routing-stack"
+          stroke="currentColor"
+          fill="var(--color-surface)"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        >
+          <path d="M-18 0v5l18 10 18-10V0" />
+          <path d="M-18 -5v5L0 10 18 0v-5" />
+          <path d="M-18-5 0-15 18-5 0 5z" />
+          <path d="M0 5v10M-6 -5l6-3 6 3-6 3z" fill="currentColor" />
+        </g>
+      </defs>
+      <path fill="url(#routing-dots)" d="M0 0h184v156H0z" />
+      <path
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeDasharray="3 4"
+        opacity=".84"
+        d="M65 79C106 79 91 27 133 27M65 79C106 79 91 131 133 131"
+      />
+      <g className="text-live" stroke="currentColor" strokeWidth="1.8" fill="currentColor">
+        <path d="M9 79H134" />
+        <circle cx="12" cy="79" r="4" />
+        <path d="M42 79 63 58 84 79 63 100Z" fill="var(--color-surface)" />
+        <path d="m55 79 8-8 8 8-8 8Z" />
+        <circle cx="111" cy="79" r="3" />
+      </g>
+      <use href="#routing-stack" x="148" y="27" />
+      <use href="#routing-stack" x="148" y="79" className="text-live" />
+      <use href="#routing-stack" x="148" y="131" />
+    </svg>
+  );
+}

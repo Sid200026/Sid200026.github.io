@@ -3,8 +3,9 @@
 Personal site — [sid200026.com](https://sid200026.com)
 
 Astro + React + Tailwind, statically rendered. React is used purely as a
-build-time templating layer. The only JavaScript in the browser is a few inline
-lines for the light/dark theme toggle and the 404 page's route suggestions.
+build-time templating layer. Small browser scripts enhance the static HTML with a theme toggle, a
+command palette (⌘ K or Ctrl K), copy controls, project previews, fresh
+blog entries and 404 suggestions. All content and links work without JavaScript.
 
 ## Theme
 
@@ -25,7 +26,7 @@ Role summaries support inline links via ordered `{link}` placeholders:
 ```ts
 {
   title: "Research Scientist 2",
-  period: "Jul 2025 —",
+  period: "Jul 2025 — Present",
   current: true,
   summary: "GitHub Copilot — {link} and {link}.",
   summaryLinks: [
@@ -35,15 +36,26 @@ Role summaries support inline links via ordered `{link}` placeholders:
 }
 ```
 
-Setting `current: true` marks the role with a green tick in the timeline.
+Setting `current: true` marks the role with a green dot in the timeline.
 
 The footer's easter egg, `dig +short TXT now.sid200026.com` (`dnsCard`), prints
 TXT records kept in Azure DNS, not in this repo. When the bio or socials change,
 update those records too. Resolvers shuffle them, so each line starts with its
 own label (`github=`, `whoami=`, …) and must be plain ASCII.
 
-A project has a `tagline` (at most 120 characters, two lines in the homepage
-list) and a full `description` (shown on `/about` and in the Markdown).
+A project has a `tagline` (at most 120 characters), matching 3:2 screenshots in
+`image.light` and `image.dark`, and a full `description` for `/about` and the
+Markdown. The images follow the site's theme toggle. Screenshots link to the
+project unless `preview: "lap"` enables the F-AI replay.
+
+Publications support optional `pdf` and `bibtex` fields. For HyDRA the
+[citation](https://aclanthology.org/2026.emnlp-industry.82.bib) is stored locally
+so copying it does not require another network request. Use
+`illustration: "routing"` for the routing diagram.
+
+Lab notes use the three newest entries from the blog's `posts.json`. If the
+feed is unavailable at build time, the list falls back to `profile.posts`.
+A browser refresh of the feed keeps new articles visible between deployments.
 
 ## Agents: Markdown, llms.txt and trust pages
 

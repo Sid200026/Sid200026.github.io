@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 import { siteDestinations } from "@/lib/destinations";
 
 // Everything the router can suggest, embedded for the script below.
-// Escape "<" so the JSON can never close the <script> tag early.
+// Escape "<" so the JSON can never close the script tag early.
 const destinationsJson = JSON.stringify(siteDestinations(Astro.site!)).replace(/</g, "\\u003c");
 ---
 

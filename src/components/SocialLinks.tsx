@@ -1,25 +1,22 @@
 import type { SocialLink } from "@/data/types";
 import { socialIcons } from "./icons";
 
-interface SocialLinksProps {
-  links: SocialLink[];
-}
-
-export function SocialLinks({ links }: SocialLinksProps) {
+export function SocialLinks({ links }: { links: SocialLink[] }) {
   return (
-    <nav className="flex flex-wrap gap-2.5">
+    <nav
+      aria-label="Social profiles and email"
+      className="flex flex-wrap gap-x-3 text-xs text-ink-soft min-[370px]:gap-x-5 min-[370px]:text-[12.5px] sm:gap-x-6 sm:text-[13.5px]"
+    >
       {links.map(({ label, href, icon }) => {
         const Icon = socialIcons[icon];
         return (
           <a
-            key={label}
+            key={icon}
             href={href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-hairline px-3 py-1.5 text-[13.5px] text-ink-muted transition-colors duration-200 hover:border-edge hover:bg-surface hover:text-ink"
+            className="inline-flex min-w-6 items-center gap-1.5 py-1.5 transition-colors hover:text-live sm:gap-2"
           >
-            <Icon className="size-3.5 opacity-75" />
-            {label}
+            <Icon className="size-[15px]" />
+            <span className={icon === "x" ? "sr-only" : undefined}>{label}</span>
           </a>
         );
       })}

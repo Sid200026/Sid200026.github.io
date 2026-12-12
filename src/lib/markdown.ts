@@ -9,8 +9,6 @@ import type { InlineLink, Paragraph, Profile, ProsePage, Publication } from "@/d
 import { prosePages } from "../data/pages.ts";
 import { splitLinks } from "./links.ts";
 
-const SOCIAL_NAMES: Record<string, string> = { github: "GitHub", linkedin: "LinkedIn", x: "X" };
-
 /** Backslash-escapes characters Markdown would otherwise read as syntax. */
 export function escapeMarkdown(text: string): string {
   return text.replace(/([\\`*_[\]<>#|])/g, "\\$1");
@@ -91,10 +89,10 @@ export function homeMarkdown(profile: Profile, site: URL): string {
     escapeMarkdown(profile.bio),
     socials,
     ...(profile.dnsCard ? [`Or from a terminal: \`${profile.dnsCard}\``] : []),
-    `## Experience\n\n${experience}`,
-    `## Publication\n\n${profile.publications.map((p) => publicationLine(p, site)).join("\n")}`,
-    `## Lab notes\n\nPosts on ${link({ text: "blog.sid200026.com", href: "https://blog.sid200026.com" }, site)}:\n\n${postLines(profile, site)}`,
+    `## Research\n\n${profile.publications.map((p) => publicationLine(p, site)).join("\n")}`,
     `## Projects\n\n${projectLines(profile, site)}`,
+    `## Lab notes\n\nPosts on ${link({ text: "blog.sid200026.com", href: "https://blog.sid200026.com" }, site)}:\n\n${postLines(profile, site)}`,
+    `## Experience\n\n${experience}`,
     `## Education\n\n${profile.education
       .map((entry) => `- ${escapeMarkdown(`${entry.institution}: ${entry.degree} (${entry.period})`)}`)
       .join("\n")}`,
@@ -183,7 +181,7 @@ export function llmsTxt(profile: Profile, site: URL): string {
       projectLines(profile, site),
       ...profile.socials
         .filter((entry) => entry.icon !== "email")
-        .map((entry) => `- [${SOCIAL_NAMES[entry.icon] ?? escapeMarkdown(entry.label)}](${entry.href})`),
+        .map((entry) => `- [${escapeMarkdown(entry.label)}](${entry.href})`),
     ].join("\n"),
   ]);
 }

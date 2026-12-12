@@ -20,12 +20,16 @@ export interface Role {
 }
 
 export interface Company {
+  logo?: "microsoft" | "natwest";
   name: string;
   period: string;
   roles: Role[];
 }
 
 export interface Publication {
+  illustration?: "routing";
+  pdf?: string;
+  bibtex?: string;
   title: string;
   authors: string[];
   selfAuthor: string;
@@ -47,20 +51,14 @@ export interface Post {
 
 export interface Project {
   title: string;
-  /** One or two lines for the homepage list. At most 120 characters. */
+  /** Short summary for the project grid. At most 120 characters. */
   tagline: string;
   /** The full description, shown on /about and in the Markdown versions. */
   description: string;
   href: string;
   linkLabel: string;
-  /**
-   * 3:2 screenshot crops for the homepage list: 360×240, shown at up to 180×120.
-   * `light` is the app in its own light theme, shown on the light theme here;
-   * without one, `dark` shows on both.
-   */
-  thumbnail: { dark: string; light?: string };
-  /** A large screenshot. Not shown while the homepage list is the only place projects appear. */
-  image: { src: string; alt: string; width: number; height: number };
+  preview?: "lap";
+  image: { dark: string; light: string; alt: string; width: number; height: number };
 }
 
 export interface Education {

@@ -1,257 +1,95 @@
 ---
-// The blog as a terminal directory listing: the newest posts from
-// blog.sid200026.com/posts.json. Rendered at build time so it works without
-// JavaScript, then refreshed in the browser so a new post appears here as soon
-// as the blog publishes it, without redeploying this site.
 import { profile } from "@/data/profile";
+import { postDate, recentPosts, type BlogPost } from "@/lib/labNotes";
 
-const BLOG_URL = "https://blog.sid200026.com";
-const FEED_URL = `${BLOG_URL}/posts.json`;
-const SHOWN = 3;
-/** A post counts as new for this many days. */
-const NEW_DAYS = 30;
+const feed = "https://blog.sid200026.com/posts.json";
+const count = 3;
+let posts: BlogPost[] = profile.posts.slice(0, count).map((post) => ({
+  title: post.title,
+  url: post.href,
+  date: post.isoDate,
+  datePrecision: post.isoDate.length === 7 ? "month" : "day",
+  external: true,
+}));
 
-interface BlogPost {
-  id: string;
-  title: string;
-  url: string;
-  date: string;
-  datePrecision: "day" | "month";
-  external: boolean;
-  source: string | null;
-}
-
-/** If the blog can't be reached at build time, list the posts in profile.ts. */
-function fallback(): BlogPost[] {
-  return profile.posts.map((post) => ({
-    id: post.title.toLowerCase().split(":")[0].trim().replace(/[^a-z0-9]+/g, "-"),
-    title: post.title,
-    url: post.href,
-    date: post.isoDate,
-    datePrecision: post.isoDate.length === 7 ? "month" : "day",
-    external: true,
-    source: post.source,
-  }));
-}
-
-let posts: BlogPost[];
 try {
-  const response = await fetch(FEED_URL, { signal: AbortSignal.timeout(8000) });
+  const response = await fetch(feed, { signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  posts = ((await response.json()) as { posts: BlogPost[] }).posts;
+  const latest = recentPosts(await response.json(), count);
+  if (latest.length) posts = latest;
 } catch (error) {
-  console.warn(`[lab-notes] ${FEED_URL} unavailable (${error}); using profile.posts`);
-  posts = fallback();
+  console.warn(`[lab-notes] ${feed} unavailable (${error}); using profile.posts`);
 }
-
-const isNew = (date: string) => Date.now() - Date.parse(date) < NEW_DAYS * 86_400_000;
-const shownDate = (post: BlogPost) => (post.datePrecision === "month" ? post.date.slice(0, 7) : post.date);
-const tag = (post: BlogPost) => (post.source === "GitHub Blog" ? "GitHub" : post.source);
 ---
 
-<div id="lab-notes" class="ln-card" data-feed={FEED_URL} data-shown={SHOWN} data-new-days={NEW_DAYS}>
-  <div class="ln-head">
-    <span class:list={["ln-dot", { "ln-live": posts.some((post) => isNew(post.date)) }]}></span>
-    <span>~/blog</span>
-    <span class="ln-count">{posts.length} {posts.length === 1 ? "post" : "posts"}</span>
+<div class="panel">
+  <div class="flex items-center gap-2 border-b border-hairline px-3.5 py-3 text-[12.5px] text-ink-soft sm:px-[18px]">
+    <span class="font-semibold text-live">$</span> ls -t ~/blog | head -{count}
+    <span class="cursor h-3.5 w-[7px] bg-live" aria-hidden="true"></span>
   </div>
-  <div class="ln-body">
-    <div class="ln-cmd"><span class="ln-ps">$</span> ls -t ~/blog | head -{SHOWN}</div>
-    <ol class="ln-rows">
-      {
-        posts.slice(0, SHOWN).map((post) => (
-          <li>
-            <a
-              href={post.url}
-              class:list={["ln-row", { "ln-new": isNew(post.date) }]}
-              {...(post.external ? { target: "_blank", rel: "noreferrer" } : {})}
-            >
-              <span class="ln-date">{shownDate(post)}</span>
-              <span class="ln-title" title={post.title}>{post.id}</span>
-              {tag(post) && <span class="ln-tag">{tag(post)}</span>}
-              <span class="ln-go">{isNew(post.date) ? "new" : post.external ? "↗" : "→"}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    <a href={BLOG_URL} class="ln-btn">cd ~/blog <span aria-hidden="true">↵</span></a>
-  </div>
+  <ol data-feed={feed} data-count={count} class="py-1.5">
+    {posts.map((post) => {
+      const { date, absolute } = postDate(post);
+      return (
+        <li>
+          <a
+            href={post.url}
+            class="grid grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-0.5 px-3.5 py-2.5 text-[13.5px] leading-relaxed transition-colors hover:bg-live/10 hover:text-live focus-visible:-outline-offset-2 sm:grid-cols-[90px_1fr_auto] sm:gap-x-4 sm:px-[18px]"
+            {...(post.external ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
+            <time class="col-span-full text-xs whitespace-nowrap text-ink-muted tabular-nums sm:col-span-1" datetime={date}>{absolute}</time>
+            <span>{post.title}</span>
+            <span aria-hidden="true" class="text-ink-muted">↗</span>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
 </div>
 
-<script is:inline>
-  (() => {
-    const card = document.getElementById("lab-notes");
-    if (!card) return;
-    const shown = Number(card.dataset.shown);
-    const newMs = Number(card.dataset.newDays) * 86400000;
-    const el = (tag, className, text) => {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text !== undefined) node.textContent = text;
-      return node;
-    };
-    fetch(card.dataset.feed, { cache: "no-cache" })
-      .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then(({ posts }) => {
-        if (!Array.isArray(posts) || posts.length === 0) return;
-        const isNew = (post) => Date.now() - Date.parse(post.date) < newMs;
-        card.querySelector(".ln-count").textContent = `${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
-        card.querySelector(".ln-dot").classList.toggle("ln-live", posts.some(isNew));
-        const rows = posts.slice(0, shown).map((post) => {
-          const row = el("a", "ln-row" + (isNew(post) ? " ln-new" : ""));
-          row.href = post.url;
-          if (post.external) Object.assign(row, { target: "_blank", rel: "noreferrer" });
-          const title = el("span", "ln-title", post.id);
-          title.title = post.title;
-          const tag = post.source === "GitHub Blog" ? "GitHub" : post.source;
-          row.append(el("span", "ln-date", post.datePrecision === "month" ? post.date.slice(0, 7) : post.date), title);
-          if (tag) row.append(el("span", "ln-tag", tag));
-          row.append(el("span", "ln-go", isNew(post) ? "new" : post.external ? "↗" : "→"));
-          const item = el("li");
-          item.append(row);
-          return item;
-        });
-        card.querySelector(".ln-rows").replaceChildren(...rows);
-      })
-      .catch(() => {});
-  })();
-</script>
+<script>
+  import { postDate, recentPosts, type BlogPost } from "@/lib/labNotes";
 
-<style is:global>
-  /* Global because the script rebuilds the rows, where scoped styles can't reach. */
-  .ln-card {
-    overflow: hidden;
-    border: 1px solid var(--color-hairline);
-    border-radius: 8px;
-    background: linear-gradient(180deg, var(--color-card-top), var(--color-card-bottom));
+  const list = document.querySelector<HTMLOListElement>("ol[data-feed]")!;
+  const template = list.querySelector("li")!;
+
+  function updateDate(time: HTMLTimeElement, post: Pick<BlogPost, "date" | "datePrecision">) {
+    const { date, label, absolute, recent } = postDate(post, Date.now());
+    time.dateTime = date;
+    time.title = absolute;
+    time.textContent = label;
+    time.classList.toggle("text-ink-muted", !recent);
+    time.classList.toggle("text-live", recent);
   }
-  .ln-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 16px;
-    border-bottom: 1px solid var(--color-hairline);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-ink-muted);
-  }
-  .ln-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-ink-faint);
-  }
-  .ln-dot.ln-live {
-    background: var(--color-live);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-live) 18%, transparent);
-  }
-  .ln-count {
-    margin-left: auto;
-    letter-spacing: 0.04em;
-    text-transform: none;
-  }
-  .ln-body {
-    padding: 14px 16px 16px;
-  }
-  .ln-cmd {
-    font-size: 12.5px;
-    color: var(--color-ink);
-  }
-  .ln-ps {
-    color: var(--color-ink-dim);
-  }
-  .ln-rows {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto 2.2em;
-    column-gap: 14px;
-    margin: 10px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 13px;
-  }
-  .ln-rows > li,
-  .ln-row {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-  }
-  .ln-row {
-    align-items: center;
-    margin: 0 -10px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    color: var(--color-ink-muted);
-    transition:
-      background-color 0.2s,
-      color 0.2s;
-  }
-  .ln-row:hover,
-  .ln-row:focus-visible {
-    background: var(--color-surface);
-    color: var(--color-ink);
-    outline: none;
-  }
-  .ln-date {
-    font-variant-numeric: tabular-nums;
-    color: var(--color-ink-dim);
-  }
-  .ln-title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--color-ink-emph);
-  }
-  .ln-row:hover .ln-title {
-    color: var(--color-ink-bright);
-  }
-  .ln-tag {
-    padding: 0 6px;
-    border: 1px solid var(--color-hairline);
-    border-radius: 4px;
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--color-ink-muted);
-  }
-  .ln-go {
-    text-align: right;
-    color: var(--color-ink-dim);
-  }
-  .ln-new .ln-title {
-    color: var(--color-ink-bright);
-  }
-  .ln-new .ln-go {
-    color: var(--color-live);
-  }
-  .ln-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 14px;
-    padding: 5px 12px;
-    border: 1px solid var(--color-edge);
-    border-radius: 6px;
-    background: var(--color-surface);
-    font-size: 13px;
-    color: var(--color-ink);
-    transition: border-color 0.2s;
-  }
-  .ln-btn:hover {
-    border-color: var(--color-ink-dim);
-  }
-  .ln-btn span {
-    color: var(--color-ink-dim);
-  }
-  @media (max-width: 639px) {
-    /* Phones: date above, title and tag below. */
-    .ln-rows {
-      grid-template-columns: minmax(0, 1fr) auto 2.2em;
-      row-gap: 2px;
-    }
-    .ln-date {
-      grid-column: 1 / -1;
-      font-size: 11.5px;
+
+  for (const time of list.querySelectorAll("time")) {
+    if (time.dateTime.length === 10) {
+      updateDate(time, { date: time.dateTime, datePrecision: "day" });
     }
   }
+
+  // Refresh without a redeploy. Keep the static list if offline or the feed is invalid.
+  fetch(list.dataset.feed!, { cache: "no-cache" })
+    .then((response) => response.ok ? response.json() : null)
+    .then((feed) => {
+      const posts = recentPosts(feed, Number(list.dataset.count));
+      if (!posts.length) return;
+      list.replaceChildren(...posts.map((post) => {
+        const row = template.cloneNode(true) as HTMLLIElement;
+        const link = row.querySelector("a")!;
+        link.href = post.url;
+        link.target = post.external ? "_blank" : "_self";
+        link.rel = post.external ? "noreferrer" : "";
+        link.querySelector("span")!.textContent = post.title;
+        updateDate(link.querySelector("time")!, post);
+        return row;
+      }));
+    })
+    .catch(() => {});
+</script>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor { animation: blink 1.3s steps(1, end) 3; }
+  }
+  @keyframes blink { 65% { opacity: 0.15; } }
 </style>

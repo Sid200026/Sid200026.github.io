@@ -2,41 +2,40 @@ import type { Profile } from "@/data/types";
 import { MicrosoftIcon } from "./icons";
 import { SocialLinks } from "./SocialLinks";
 
-interface HeaderProps {
-  profile: Profile;
-}
-
-export function Header({ profile }: HeaderProps) {
+export function Header({ profile }: { profile: Profile }) {
   const { name, title, company, team, bio, avatar, socials } = profile;
 
   return (
-    <header>
-      <div className="flex items-start gap-5 sm:gap-7">
-        <img
-          src={avatar}
-          alt={name}
-          width={92}
-          height={92}
-          className="size-16 shrink-0 rounded-full border border-hairline object-cover sm:size-23"
-        />
-        <div className="min-w-0">
-          <h1 className="text-lg font-semibold leading-snug tracking-tight sm:text-[23px]">
+    <header id="profile" className="scroll-mt-20">
+      <div className="flex items-center gap-3 min-[370px]:gap-4 sm:gap-6">
+        <div className="relative size-15 shrink-0 min-[370px]:size-18 sm:size-24">
+          <div className="size-full overflow-hidden rounded-full border border-hairline">
+            <img
+              src={avatar}
+              alt={name}
+              width={96}
+              height={96}
+              className="size-full origin-[46%_29%] scale-[1.95] object-cover"
+            />
+          </div>
+          <span className="absolute right-1 bottom-1 size-2.5 rounded-full bg-live ring-3 ring-canvas sm:right-2 sm:bottom-2 sm:size-3.5 sm:ring-4" />
+        </div>
+        <div>
+          <h1 className="text-[clamp(17px,5.35vw,29px)] leading-tight font-semibold tracking-[-0.065em]">
             {name}
           </h1>
-          <p className="mt-1.5 text-[15px] font-medium sm:text-base">{title}</p>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px] text-ink-muted sm:text-sm">
-            <MicrosoftIcon className="size-3.5 shrink-0" />
+          <p className="mt-1 text-sm sm:text-base">{title}</p>
+          <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-ink-soft min-[370px]:text-xs sm:gap-2 sm:text-[13.5px]">
+            <MicrosoftIcon className="size-3.5 shrink-0 sm:size-4" />
             <span>
               {company} · {team}
             </span>
           </p>
         </div>
       </div>
-
-      <p className="mb-8 mt-8 max-w-[66ch] text-sm leading-loose text-ink-soft sm:text-[15px]">
+      <p className="mt-5 mb-3 max-w-[71ch] text-sm leading-[1.75] tracking-[-0.017em] text-ink-soft sm:mt-6 sm:mb-4 sm:text-[15px] sm:leading-[1.85]">
         {bio}
       </p>
-
       <SocialLinks links={socials} />
     </header>
   );

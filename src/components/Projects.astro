@@ -1,0 +1,106 @@
+---
+import { profile } from "@/data/profile";
+---
+
+<ul class="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+  {profile.projects.map(({ title, tagline, image, href, preview }) => (
+    <li class="min-w-0">
+      <div class="panel relative transition-colors hover:border-live">
+        <a href={href} aria-label={title} class="block focus-visible:-outline-offset-3">
+          <img src={image.dark} alt={image.alt} width={image.width} height={image.height} loading="lazy" class="block h-auto w-full light:hidden" />
+          <img src={image.light} alt={image.alt} width={image.width} height={image.height} loading="lazy" class="hidden h-auto w-full light:block" />
+        </a>
+        {preview === "lap" && (
+          <button
+            hidden
+            type="button"
+            data-preview="lap"
+            class="absolute inset-0 size-full focus-visible:-outline-offset-3"
+            aria-label="Toggle illustrative F-AI lap"
+            aria-pressed="false"
+          >
+            <span class="absolute bottom-2 left-2.5 flex items-center gap-1.5 rounded-md border border-white/25 bg-black/80 px-2 py-1 text-[11px] leading-4 text-white">
+              <svg class="size-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M3 1 14 8 3 15Z" />
+              </svg>
+              Replay
+            </span>
+            <span hidden data-slide class="absolute inset-0 bg-surface">
+              <svg viewBox="0 0 350 170" fill="none" class="size-full" aria-hidden="true">
+                <path id="lap-path" d="M61 127 Q30 126 42 94 L62 47 Q69 30 89 34 L155 51 Q174 56 183 43 Q195 24 219 30 L290 50 Q323 60 301 86 L263 124 Q247 141 227 132 L196 118 Q181 111 170 121 Q158 130 137 129Z" stroke="var(--color-edge)" stroke-width="14" stroke-linejoin="round" />
+                <use href="#lap-path" stroke="var(--color-ink-muted)" stroke-width="1.3" stroke-dasharray="5 4" />
+                <path d="M93 120v16" stroke="currentColor" stroke-width="4" stroke-dasharray="3 2" />
+                <circle r="5" fill="var(--color-live)" />
+                <circle r="6" fill="#fa5359" stroke="var(--color-canvas)" stroke-width="1.5" />
+                <text x="175" y="89" text-anchor="middle" font-size="12" fill="currentColor">DEMO LAP</text>
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+      <h3 class="mt-3 mb-1 text-[17px] leading-normal font-semibold tracking-tight">
+        <a href={href} class="flex items-center justify-between transition-colors hover:text-live">
+          {title}<span class="text-[15px] text-ink-muted" aria-hidden="true">↗</span>
+        </a>
+      </h3>
+      <p class="text-[13px] leading-[1.7] text-pretty text-ink-soft">{tagline}</p>
+    </li>
+  ))}
+</ul>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function runLap(path: SVGPathElement) {
+    const cars = path.parentElement!.querySelectorAll("circle");
+    const length = path.getTotalLength();
+    const start = performance.now();
+    let frame: number;
+    function lap(now: number) {
+      const progress = (now - start) / 5600;
+      cars.forEach((car, index) => {
+        const point = path.getPointAtLength(((progress + (index ? 0 : 0.07)) % 1) * length);
+        car.setAttribute("cx", String(point.x));
+        car.setAttribute("cy", String(point.y));
+      });
+      if (!reducedMotion.matches) frame = requestAnimationFrame(lap);
+    }
+    lap(start);
+    return () => cancelAnimationFrame(frame);
+  }
+
+  const button = document.querySelector<HTMLButtonElement>('[data-preview="lap"]');
+  if (button) {
+    const slide = button.querySelector<HTMLElement>("[data-slide]")!;
+    const path = button.querySelector<SVGPathElement>("#lap-path")!;
+    // Keep both theme images in place when enabling the replay.
+    const imageLink = button.parentElement!.querySelector("a")!;
+    imageLink.replaceWith(...imageLink.children);
+    button.hidden = false;
+    let stop: (() => void) | undefined;
+
+    const showLap = (visible: boolean) => {
+      stop?.();
+      slide.hidden = !visible;
+      button.setAttribute("aria-pressed", String(visible));
+      stop = visible ? runLap(path) : undefined;
+    };
+
+    // A tap can leave a replay open while the visitor scrolls away.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) showLap(false);
+    });
+    observer.observe(button);
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !reducedMotion.matches) showLap(true);
+    });
+    button.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") showLap(false);
+    });
+    button.addEventListener("click", () => showLap(slide.hidden));
+    button.addEventListener("blur", () => showLap(false));
+    button.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") showLap(false);
+    });
+  }
+</script>

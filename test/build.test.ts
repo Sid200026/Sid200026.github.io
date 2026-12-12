@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { profile } from "../src/data/profile.ts";
 
 const dist = new URL("../dist/", import.meta.url);
 const built = existsSync(new URL("index.html", dist));
@@ -57,6 +58,41 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
       assert.ok(visibleText(footer).includes(`$ ${command} # try it`), page);
     }
     assert.ok(read("index.md").includes(`\`${command}\``));
+  });
+
+  it("renders the profile and portfolio in order before any scripts run", () => {
+    const html = read("index.html");
+    assert.ok(visibleText(html).includes(profile.bio));
+    const sections = Array.from(html.matchAll(/<section id="([^"]+)"/g), (match) => match[1]);
+    assert.deepEqual(sections, ["research", "projects", "lab-notes", "experience", "education"]);
+    for (const id of sections) assert.ok(html.includes(`href="#${id}"`));
+    for (const { href, image } of profile.projects) {
+      assert.ok(html.includes(`href="${href}"`));
+      for (const src of [image.light, image.dark]) {
+        assert.ok(html.includes(`src="${src}"`));
+        assert.ok(existsSync(new URL(src.slice(1), dist)));
+      }
+    }
+    assert.match(html, /<ol data-feed=[^>]*>[\s\S]*?<time [^>]*datetime=/);
+  });
+
+  it("keeps research and blog samples out of project previews", () => {
+    const projects = /<section id="projects"[\s\S]*?<\/section>/.exec(read("index.html"))?.[0];
+    assert.ok(projects);
+    assert.ok(!projects.includes('data-preview="feed"'));
+    for (const { title } of [...profile.publications, ...profile.posts]) {
+      assert.ok(!visibleText(projects).includes(title));
+    }
+  });
+
+  it("offers the paper, PDF and citation on both research surfaces", () => {
+    const paper = profile.publications[0];
+    for (const page of ["index.html", "research/index.html"]) {
+      const html = read(page);
+      assert.ok(html.includes(`href="${paper.href}"`));
+      assert.ok(html.includes(`href="${paper.pdf}"`));
+      assert.ok(html.includes('data-copy="@inproceedings{garg-etal-2026-hydra,'));
+    }
   });
 
   it("the homepage JSON-LD has a contactPoint", () => {
