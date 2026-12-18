@@ -38,7 +38,7 @@ describe("projects", () => {
   });
 });
 
-describe("Lab notes", () => {
+describe("Blog", () => {
   const post: BlogPost = {
     title: "A sample post",
     url: "https://blog.sid200026.com/sample/",
@@ -145,7 +145,7 @@ describe("Markdown versions", () => {
     const home = homeMarkdown(profile, site);
     for (const text of [
       profile.name,
-      "## Experience",
+      "## Work",
       "HyDRA",
       "faibench.com",
       "doomscroll.sid200026.com",

@@ -44,7 +44,7 @@ export interface Post {
   source: string;
   description: string;
   date: string;
-  /** "2026-09-04", or "2026-06" when only the month is known. Sorts the Lab notes fallback. */
+  /** "2026-09-04", or "2026-06" when only the month is known. Sorts the blog fallback. */
   isoDate: string;
   href: string;
 }
@@ -109,6 +109,7 @@ export interface Profile {
   team: string;
   bio: string;
   avatar: string;
+  deskStatus: string;
   socials: SocialLink[];
   /**
    * Easter egg: a shell command that prints a contact card from DNS TXT records

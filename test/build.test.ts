@@ -64,7 +64,13 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
     const html = read("index.html");
     assert.ok(visibleText(html).includes(profile.bio));
     const sections = Array.from(html.matchAll(/<section id="([^"]+)"/g), (match) => match[1]);
-    assert.deepEqual(sections, ["research", "projects", "lab-notes", "experience", "education"]);
+    assert.deepEqual(sections, ["blog", "projects", "work", "publications", "education"]);
+    const labels = ["Blog", "Project", "Work", "Publications", "Education"];
+    const headings = Array.from(html.matchAll(/<h2[^>]*>.*?<a [^>]*>([^<]+)<\/a>/g), (match) => match[1]);
+    assert.deepEqual(headings, labels);
+    const markdown = Array.from(read("index.md").matchAll(/^## (.+)$/gm), (match) => match[1]);
+    assert.deepEqual(markdown, [...labels, "More"]);
+    for (const id of ["lab-notes", "experience", "research"]) assert.ok(html.includes(`id="${id}"`));
     for (const id of sections) assert.ok(html.includes(`href="#${id}"`));
     for (const { href, image } of profile.projects) {
       assert.ok(html.includes(`href="${href}"`));
@@ -74,6 +80,18 @@ describe("build output", { skip: !built && "no dist/; run npm run build" }, () =
       }
     }
     assert.match(html, /<ol data-feed=[^>]*>[\s\S]*?<time [^>]*datetime=/);
+  });
+
+  it("ships the desk fallback and keeps social links in the static profile", () => {
+    const header = /<header id="profile"[\s\S]*?<\/header>/.exec(read("index.html"))?.[0];
+    assert.ok(header);
+    assert.ok(visibleText(header).includes(profile.bio));
+    for (const { href } of profile.socials) assert.ok(header.includes(`href="${href}"`), href);
+    assert.doesNotMatch(read("index.html"), /id="(?:commands|palette)"/);
+    assert.doesNotMatch(header, /desk-controls|Drag to rotate|<button/);
+    assert.ok(header.includes('data-status="Research @Github"'));
+    assert.ok(header.includes('src="/workspace.webp"'));
+    assert.ok(existsSync(new URL("workspace.webp", dist)));
   });
 
   it("keeps research and blog samples out of project previews", () => {

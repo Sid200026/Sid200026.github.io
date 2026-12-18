@@ -7,6 +7,7 @@ export const profile: Profile = {
   team: "GitHub Copilot",
   bio: "Research Scientist on the GitHub Copilot Science team at Microsoft, working on Large Language Models and AI for Software Engineering. Building intelligent systems to make developers more productive.",
   avatar: "/me.jpg",
+  deskStatus: "Research @Github",
 
   socials: [
     { label: "GitHub", href: "https://github.com/Sid200026", icon: "github" },

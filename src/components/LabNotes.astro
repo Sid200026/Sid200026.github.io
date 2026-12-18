@@ -27,17 +27,17 @@ try {
     <span class="font-semibold text-live">$</span> ls -t ~/blog | head -{count}
     <span class="cursor h-3.5 w-[7px] bg-live" aria-hidden="true"></span>
   </div>
-  <ol data-feed={feed} data-count={count} class="py-1.5">
+  <ol data-feed={feed} data-count={count} class="divide-y divide-hairline/60">
     {posts.map((post) => {
       const { date, absolute } = postDate(post);
       return (
         <li>
           <a
             href={post.url}
-            class="grid grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-0.5 px-3.5 py-2.5 text-[13.5px] leading-relaxed transition-colors hover:bg-live/10 hover:text-live focus-visible:-outline-offset-2 sm:grid-cols-[90px_1fr_auto] sm:gap-x-4 sm:px-[18px]"
+            class="grid grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-0.5 px-3.5 py-3.5 font-sans text-[15px] leading-relaxed tracking-[-0.01em] transition-colors hover:bg-live/10 hover:text-live focus-visible:-outline-offset-2 sm:grid-cols-[110px_1fr_auto] sm:gap-x-4 sm:px-[18px]"
             {...(post.external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
-            <time class="col-span-full text-xs whitespace-nowrap text-ink-muted tabular-nums sm:col-span-1" datetime={date}>{absolute}</time>
+            <time class="col-span-full font-mono text-xs whitespace-nowrap text-ink-muted tabular-nums sm:col-span-1" datetime={date}>{absolute}</time>
             <span>{post.title}</span>
             <span aria-hidden="true" class="text-ink-muted">↗</span>
           </a>

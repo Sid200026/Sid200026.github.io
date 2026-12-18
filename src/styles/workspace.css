@@ -1,0 +1,201 @@
+/* The backdrop spans the viewport. Keep the text and desk together on wide screens. */
+.workspace,
+.workspace-actions,
+.portfolio {
+  --workspace-gutter: max(clamp(20px, 6vw, 80px), (100% - 1024px) / 2);
+}
+
+.workspace-actions {
+  top: 30px;
+  right: var(--workspace-gutter);
+}
+
+.workspace-actions .action {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+}
+
+.workspace-actions .action:hover {
+  background: var(--color-surface);
+}
+
+.workspace-actions svg {
+  width: 19px;
+  height: 19px;
+}
+
+.portfolio {
+  padding-inline: var(--workspace-gutter);
+}
+
+.portfolio section h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 2.1vw, 24px);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  line-height: 1.25;
+}
+
+.portfolio section h2 span {
+  font: 500 0.72em var(--font-mono);
+  letter-spacing: -0.12em;
+  margin-right: 3px;
+}
+
+.portfolio section h3 {
+  font-family: var(--font-sans);
+}
+
+.portfolio :is(#publications, #projects) h3 {
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+.portfolio #publications .hydra {
+  max-width: 190px;
+}
+
+.workspace {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding: 32px var(--workspace-gutter) 0;
+}
+
+/* Let the light fall past the desk and fade behind the first section. */
+.workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -320px;
+  z-index: -1;
+  pointer-events: none;
+  --light-x: 50%;
+  --light-y: calc(100% - 480px);
+  --lamp: light-dark(#ffcf9c66, #dc784827);
+  --ambient: light-dark(#e5e1ff, #28244c);
+  background:
+    radial-gradient(ellipse 340px 300px at var(--light-x) var(--light-y), var(--lamp), transparent),
+    radial-gradient(ellipse 800px 500px at var(--light-x) var(--light-y), var(--ambient), transparent);
+}
+
+.workspace:has([data-lamp-off])::before {
+  --lamp: transparent;
+  --ambient: light-dark(#dce6ff, #18224c);
+}
+
+.workspace-profile nav {
+  column-gap: clamp(12px, 2vw, 24px);
+  font-size: 12px;
+}
+
+@media (max-width: 359px) {
+  .workspace-actions {
+    top: 23px;
+  }
+
+  .workspace-profile nav {
+    font-size: 11px;
+    column-gap: 8px;
+  }
+
+  .workspace-profile nav a {
+    gap: 4px;
+  }
+}
+
+.desk {
+  width: min(100%, 350px);
+  justify-self: center;
+}
+
+@media (min-width: 740px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 46%;
+    gap: clamp(18px, 4vw, 64px);
+    padding-block: 54px 0;
+  }
+
+  .workspace::before {
+    --light-x: calc(50% + min(22vw, 270px));
+    --light-y: calc(50% - 160px);
+  }
+
+  .workspace-profile nav {
+    font-size: clamp(12px, 1.3vw, 14px);
+  }
+
+  .desk {
+    width: 100%;
+  }
+}
+
+.desk-stage {
+  position: relative;
+  aspect-ratio: 1024 / 880;
+}
+
+.desk-stage :is(img, canvas) {
+  width: 100%;
+  height: auto;
+}
+
+.desk-stage canvas {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.desk-stage canvas:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steam {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .steam i {
+    position: absolute;
+    bottom: 0;
+    left: -4px;
+    width: 8px;
+    height: 24px;
+    filter: blur(2px);
+    border-left: 3px solid light-dark(#94715d, #fcf8ed);
+    transform-origin: bottom;
+    border-radius: 60%;
+    animation: vapor 3.9s ease-out infinite;
+    opacity: 0;
+  }
+
+  .steam i:nth-child(2) {
+    left: 2px;
+    animation-delay: -1.3s;
+  }
+  .steam i:nth-child(3) {
+    left: -8px;
+    animation-delay: -2.6s;
+  }
+
+  @keyframes vapor {
+    0% {
+      opacity: 0;
+      transform: scale(0.45);
+    }
+    24% {
+      opacity: 0.46;
+    }
+    55% {
+      transform: translate(5px, -13px) rotate(-13deg) scale(1.3);
+      opacity: 0.25;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-3px, -32px) rotate(17deg) scale(1.8);
+    }
+  }
+}

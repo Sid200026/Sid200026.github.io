@@ -3,9 +3,15 @@
 Personal site — [sid200026.com](https://sid200026.com)
 
 Astro + React + Tailwind, statically rendered. React is used purely as a
-build-time templating layer. Small browser scripts enhance the static HTML with a theme toggle, a
-command palette (⌘ K or Ctrl K), copy controls, project previews, fresh
+build-time templating layer. Browser scripts enhance the static HTML with a theme toggle,
+an interactive desk, copy controls, project previews, fresh
 blog entries and 404 suggestions. All content and links work without JavaScript.
+
+The homepage shows a static desk while the interactive Three.js scene loads.
+Drag the scene to rotate, or select the lamp, monitor or car directly. With the
+desk focused, the arrow keys rotate, Home resets the view, L toggles the lamp,
+Enter switches the display and C spins the car. The terminal reads its
+`cat now.txt` response from `profile.deskStatus`.
 
 ## Theme
 
@@ -61,7 +67,7 @@ so copying it does not require another network request. Use
 illustrative requests on first view. Click or tap for another example.
 Both previews respect the visitor's reduced-motion preference.
 
-Lab notes use the three newest entries from the blog's `posts.json`. If the
+The Blog section uses the three newest entries from the blog's `posts.json`. If the
 feed is unavailable at build time, the list falls back to `profile.posts`.
 A browser refresh of the feed keeps new articles visible between deployments.
 

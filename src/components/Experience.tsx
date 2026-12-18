@@ -6,15 +6,17 @@ const logos = { microsoft: MicrosoftIcon, natwest: NatWestIcon };
 
 function RoleEntry({ title, period, summary, summaryLinks, current }: Role) {
   return (
-    <li className="relative pb-3.5 pl-[18px] last:pb-0 not-last:before:absolute not-last:before:top-3 not-last:before:-bottom-3 not-last:before:left-0 not-last:before:w-px not-last:before:bg-hairline sm:pl-6">
+    <li className="relative flex flex-col gap-x-5 gap-y-1 pb-5 pl-5 last:pb-0 not-last:before:absolute not-last:before:top-3 not-last:before:-bottom-3 not-last:before:left-0 not-last:before:w-px not-last:before:bg-hairline sm:flex-row sm:pl-6">
       <span
         className={`absolute top-2 -left-[3px] size-[7px] rounded-full ring-4 ${current ? "bg-live ring-live/15" : "bg-ink-muted ring-canvas"}`}
       />
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <h4 className="text-[13px] sm:text-[14.5px]">{title}</h4>
-        <span className="text-[11.5px] text-ink-muted tabular-nums sm:text-xs">{period}</span>
+      <span className="text-[11.5px] leading-6 text-ink-muted tabular-nums sm:w-[165px] sm:shrink-0 sm:text-xs">
+        {period}
+      </span>
+      <div>
+        <h4 className="font-sans text-base leading-6 font-medium tracking-[-0.015em]">{title}</h4>
+        {summary && <RoleSummary summary={summary} links={summaryLinks} />}
       </div>
-      {summary && <RoleSummary summary={summary} links={summaryLinks} />}
     </li>
   );
 }
@@ -22,9 +24,9 @@ function RoleEntry({ title, period, summary, summaryLinks, current }: Role) {
 function CompanyEntry({ name, period, roles, logo }: Company) {
   const Logo = logo && logos[logo];
   return (
-    <article className="mb-6 last:mb-0">
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-x-4">
-        <h3 className="flex items-center gap-2 text-sm font-semibold tracking-tight sm:text-base">
+    <article className="mb-8 last:mb-0">
+      <div className="mb-4 flex flex-wrap items-center gap-x-4">
+        <h3 className="flex items-center gap-3 text-lg font-semibold tracking-tight">
           {Logo && <Logo className="size-[19px]" />}
           {name}
         </h3>

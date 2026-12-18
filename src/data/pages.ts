@@ -7,7 +7,7 @@
 import type { Profile, ProsePage } from "./types";
 
 /** Shown at the end of /privacy. Update it whenever that page changes. */
-export const PRIVACY_UPDATED = "6 December 2026";
+export const PRIVACY_UPDATED = "18 December 2026";
 
 const SOURCE_REPO = "https://github.com/Sid200026/sid200026.github.io";
 const GITHUB_PRIVACY =
@@ -195,7 +195,7 @@ export function prosePages(profile: Profile): ProsePage[] {
           heading: "Requests to other sites",
           paragraphs: [
             {
-              text: "Fonts and images come from this site. The Lab notes list on the homepage refreshes itself from {link}, my blog, so your browser makes one request there. Links to GitHub, LinkedIn, X, the GitHub Blog, the ACL Anthology and faibench.com lead to services with their own privacy policies.",
+              text: "Fonts and images come from this site. Your browser makes one request to {link} to refresh the list of posts on the homepage. Links to GitHub, LinkedIn, X, the GitHub Blog, the ACL Anthology and faibench.com lead to services with their own privacy policies.",
               links: [{ text: "blog.sid200026.com", href: "https://blog.sid200026.com/posts.json" }],
             },
           ],

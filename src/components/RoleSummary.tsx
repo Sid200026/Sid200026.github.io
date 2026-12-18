@@ -15,7 +15,7 @@ export function RoleSummary({ summary, links = [] }: RoleSummaryProps) {
   const segments = summary.split(LINK_PLACEHOLDER);
 
   return (
-    <p className="mt-1 max-w-[67ch] text-[12.5px] leading-[1.7] sm:text-[13px] text-ink-muted">
+    <p className="mt-1 max-w-[65ch] font-sans text-sm leading-relaxed tracking-normal text-ink-muted">
       {segments.map((segment, index) => (
         <Fragment key={index}>
           {segment}

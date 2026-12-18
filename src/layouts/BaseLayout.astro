@@ -26,6 +26,7 @@ const footerLinks = [
   { label: "llms.txt", href: "/llms.txt" },
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const hasHero = Astro.slots.has("hero");
 const socialImage = new URL(image, Astro.site);
 const twitterHandle = xHandle(profile);
 // Escape "<" so the JSON can never close the script tag early.
@@ -69,9 +70,8 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
     <link rel="describedby" href={new URL("/llms.txt", Astro.site)} />
   </head>
   <body class="relative isolate">
-    <main class="relative mx-auto max-w-[846px] px-5 pt-18 pb-16 sm:px-10 sm:pt-24">
-      <div class="absolute top-5 right-5 flex items-center gap-2 sm:top-24 sm:right-10">
-        <slot name="controls" />
+    <main class:list={["relative", !hasHero && "mx-auto max-w-[846px] px-5 pt-18 sm:px-10 sm:pt-24"]}>
+      <div class:list={["absolute z-10", hasHero ? "workspace-actions" : "top-5 right-5 sm:right-10 sm:top-24"]}>
         <button
           id="theme-toggle"
           type="button"
@@ -89,26 +89,29 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c");
           </svg>
         </button>
       </div>
-      <slot />
+      <slot name="hero" />
+      <div class:list={["pb-16", hasHero && "portfolio"]}>
+        <slot />
 
-      <footer class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-5 text-xs text-ink-muted">
-        <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
-          {footerLinks.map(({ label, href }) => (
-            <a href={href} class="transition-colors hover:text-live">{label}</a>
-          ))}
-        </nav>
-        {profile.dnsCard && (
-          <div class="flex items-center gap-1">
-            <p title="Run it in a terminal">
-              <span aria-hidden="true" class="text-live select-none">$ </span>
-              <code class="select-all">{profile.dnsCard}</code> <span class="sr-only"># try it</span>
-            </p>
-            <button type="button" hidden data-copy={profile.dnsCard} class="p-1 hover:text-live" aria-label="Copy DNS command" title="Copy DNS command">
-              <CopyIcon className="size-3.5" />
-            </button>
-          </div>
-        )}
-      </footer>
+        <footer class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-5 text-xs text-ink-muted">
+          <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
+            {footerLinks.map(({ label, href }) => (
+              <a href={href} class="transition-colors hover:text-live">{label}</a>
+            ))}
+          </nav>
+          {profile.dnsCard && (
+            <div class="flex items-center gap-1">
+              <p title="Run it in a terminal">
+                <span aria-hidden="true" class="text-live select-none">$ </span>
+                <code class="select-all">{profile.dnsCard}</code> <span class="sr-only"># try it</span>
+              </p>
+              <button type="button" hidden data-copy={profile.dnsCard} class="p-1 hover:text-live" aria-label="Copy DNS command" title="Copy DNS command">
+                <CopyIcon className="size-3.5" />
+              </button>
+            </div>
+          )}
+        </footer>
+      </div>
     </main>
     <div role="status" id="copy-status" class="fixed bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-lg bg-ink px-4 py-2 text-sm text-canvas empty:hidden"></div>
     <dialog id="copy-dialog" class="m-auto w-11/12 max-w-lg rounded-xl bg-surface p-4 text-ink backdrop:bg-black/50" aria-label="Copy manually">

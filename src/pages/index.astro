@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import CommandPalette from "@/components/CommandPalette.astro";
 import { Header } from "@/components/Header";
 import { Section } from "@/components/Section";
 import { Experience } from "@/components/Experience";
@@ -20,23 +19,22 @@ import { profilePageJsonLd } from "@/lib/seo";
   markdown="/index.md"
   jsonLd={profilePageJsonLd(profile, Astro.site!)}
 >
-  <CommandPalette slot="controls" />
-  <Header profile={profile} />
+  <Header slot="hero" profile={profile} />
 
-  <Section id="research" label="Research" link={{ text: "Papers & posts", href: "/research/" }}>
-    <Publications publications={profile.publications} />
-  </Section>
-
-  <Section id="projects" label="Projects">
-    <Projects />
-  </Section>
-
-  <Section id="lab-notes" label="Lab notes" link={{ text: "All writing", href: "https://blog.sid200026.com" }}>
+  <Section id="blog" legacyId="lab-notes" label="Blog" link={{ text: "All posts", href: "https://blog.sid200026.com" }}>
     <LabNotes />
   </Section>
 
-  <Section id="experience" label="Experience">
+  <Section id="projects" label="Project">
+    <Projects />
+  </Section>
+
+  <Section id="work" legacyId="experience" label="Work">
     <Experience companies={profile.companies} />
+  </Section>
+
+  <Section id="publications" legacyId="research" label="Publications" link={{ text: "Papers & posts", href: "/research/" }}>
+    <Publications publications={profile.publications} />
   </Section>
 
   <Section id="education" label="Education">
@@ -45,5 +43,13 @@ import { profilePageJsonLd } from "@/lib/seo";
 
   <script>
     import "@/lib/animateRouting";
+
+    // The static desk remains visible if WebGL or the optional bundle is unavailable.
+    const desk = document.querySelector<HTMLElement>(".desk");
+    if (desk && "WebGL2RenderingContext" in window) {
+      import("@/lib/workspace/interactive")
+        .then(({ enableDesk }) => enableDesk(desk))
+        .catch((error) => console.warn("Using the static workspace", error));
+    }
   </script>
 </BaseLayout>

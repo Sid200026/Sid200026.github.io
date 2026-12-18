@@ -89,10 +89,10 @@ export function homeMarkdown(profile: Profile, site: URL): string {
     escapeMarkdown(profile.bio),
     socials,
     ...(profile.dnsCard ? [`Or from a terminal: \`${profile.dnsCard}\``] : []),
-    `## Research\n\n${profile.publications.map((p) => publicationLine(p, site)).join("\n")}`,
-    `## Projects\n\n${projectLines(profile, site)}`,
-    `## Lab notes\n\nPosts on ${link({ text: "blog.sid200026.com", href: "https://blog.sid200026.com" }, site)}:\n\n${postLines(profile, site)}`,
-    `## Experience\n\n${experience}`,
+    `## Blog\n\nPosts on ${link({ text: "blog.sid200026.com", href: "https://blog.sid200026.com" }, site)}:\n\n${postLines(profile, site)}`,
+    `## Project\n\n${projectLines(profile, site)}`,
+    `## Work\n\n${experience}`,
+    `## Publications\n\n${profile.publications.map((p) => publicationLine(p, site)).join("\n")}`,
     `## Education\n\n${profile.education
       .map((entry) => `- ${escapeMarkdown(`${entry.institution}: ${entry.degree} (${entry.period})`)}`)
       .join("\n")}`,
@@ -158,7 +158,7 @@ export function llmsTxt(profile: Profile, site: URL): string {
     [
       "## Pages",
       "",
-      `- [Home](${markdownUrl("/", site)}): role, experience, publication, posts, projects and education`,
+      `- [Home](${markdownUrl("/", site)}): role, blog posts, projects, work, publications and education`,
       `- [Research](${markdownUrl("/research", site)}): publications and GitHub Blog posts`,
       ...["/about", "/contact", "/privacy"].map(
         (path) => `- [${page(path).title}](${markdownUrl(path, site)}): ${escapeMarkdown(page(path).description)}`,
